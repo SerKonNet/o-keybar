@@ -1,0 +1,839 @@
+keybar "terminal key bar" {
+  // The keys a phone keyboard lacks, over it while you type in a terminal: on home and in a Linux app's window. They're
+  // yours to change: ask your agent to edit them. .stock-keybar.owl next to it is this file as the launcher ships it, kept
+  // up to date: compare the two to see what changed in a newer launcher. If this file is gone or doesn't compile, the
+  // stock keys show instead.
+  meta { description: "OpenCode keybar: terminal keys + OpenCode menu (sessions/agent/projects) with 9-language UI"; version: "2.0"; license: "MIT"; category: "system"; owl: 23 }
+  // The launcher's chevron; currentColor takes the tint.
+  asset chevron = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxNS40MUwxMiwxMC44M2w0LjU5LDQuNThMMTgsMTRsLTYsLTYgLTYsNnoiLz48L3N2Zz4="
+  // Material Design Icons for menu / navigation actions.
+  asset menuIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMyw2SDIxVjhIM1Y2TTMsMTFIMjFWMTNIM1YxMU0zLDE2SDIxVjE4SDNWMTZaIi8+PC9zdmc+"
+  asset historyIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTMsM0E5LDkgMCAwLDAgNCwxMkgxTDQuODksMTUuODlMNC45NiwxNi4wM0w5LDEySDZBNyw3IDAgMCwxIDEzLDVBNyw3IDAgMCwxIDIwLDEyQTcsNyAwIDAsMSAxMywxOUMxMS4wNywxOSA5LjMyLDE4LjIxIDguMDYsMTYuOTRMNi42NCwxOC4zNkM4LjI3LDIwIDEwLjUsMjEgMTMsMjFBOSw5IDAgMCwwIDIyLDEyQTksOSAwIDAsMCAxMywzTTEyLDhWMTNMMTYuMjgsMTUuNTRMMTcsMTQuMzNMMTMuNSwxMi4yNVY4SDEyWiIvPjwvc3ZnPg=="
+  asset consoleIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMjAsMTlWN0g0VjE5SDIwTTIwLDNBMiwyIDAgMCwxIDIyLDVWMTlBMiwyIDAgMCwxIDIwLDIxSDRBMiwyIDAgMCwxIDIsMTlWNUMyLDMuODkgMi45LDMgNCwzSDIwTTEzLDE3VjE1SDE4VjE3SDEzTTkuNTgsMTNMNS41Nyw5SDguNEwxMS43LDEyLjNDMTIuMDksMTIuNjkgMTIuMDksMTMuMzMgMTEuNywxMy43Mkw4LjQyLDE3SDUuNTlMOS41OCwxM1oiLz48L3N2Zz4="
+  asset promptIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTQsMkg2QTIsMiAwIDAsMCA0LDRWMjBBMiwyIDAgMCwwIDYsMjJIMThBMiwyIDAgMCwwIDIwLDIwVjhMMTQsMk0xOCwyMEg2VjRIMTNWOUgxOFYyME04LDEySDE2VjE0SDhWMTJNOCwxNkgxM1YxOEg4VjE2WiIvPjwvc3ZnPg=="
+  asset backupIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNOSwxNlYxMEg1TDEyLDNMMTksMTBIMTVWMTZIOU01LDIwVjE4SDE5VjIwSDVaIi8+PC9zdmc+"
+  asset restoreIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNSwyMEgxOVYxOEg1TTE5LDlIMTVWM0g5VjlINUwxMiwxNkwxOSw5WiIvPjwvc3ZnPg=="
+  asset robotIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMjAsOVY3QzIwLDUuODkgMTkuMSw1IDE4LDVIMTRWM0gxMFY1SDZDNC44OSw1IDQsNS44OSA0LDdWOUMyLjg5LDkgMiw5Ljg5IDIsMTFWMTVDMiwxNi4xMSAyLjksMTcgNCwxN0g1VjE5SDdWMTdIMTdWMTlIMTlWMTdIMjBDMjEuMSwxNyAyMiwxNi4xMSAyMiwxNVYxMUMyMiw5Ljg5IDIxLjEsOSAyMCw5TTcuNSwxM0ExLjUsMS41IDAgMCwxIDYsMTEuNUExLjUsMS41IDAgMCwxIDcuNSwxMEExLjUsMS41IDAgMCwxIDksMTEuNUExLjUsMS41IDAgMCwxIDcuNSwxM00xMCwxNVYxNEgxNFYxNUgxME0xNi41LDEzQTEuNSwxLjUgMCAwLDEgMTUsMTEuNUExLjUsMS41IDAgMCwxIDE2LjUsMTBBMS41LDEuNSAwIDAsMSAxOCwxMS41QTEuNSwxLjUgMCAwLDEgMTYuNSwxM1oiLz48L3N2Zz4="
+  asset forumIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTcsMTJWM0ExLDEgMCAwLDAgMTYsMkgzQTEsMSAwIDAsMCAyLDNWMTdMNiwxM0gxNkExLDEgMCAwLDAgMTcsMTJNMjEsNkgxOVYxNUg2VjE3QTEsMSAwIDAsMCA3LDE4SDE4TDIyLDIyVjdBMSwxIDAgMCwwIDIxLDZaIi8+PC9zdmc+"
+  asset photo = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMTlINVY1SDE5TTE5LDNINUEyLDIgMCAwLDAgMyw1VjE5QTIsMiAwIDAsMCA1LDIxSDE5QTIsMiAwIDAsMCAyMSwxOVY1QTIsMiAwIDAsMCAxOSwzTTEzLjk2LDEyLjI5TDExLjIxLDE1LjgzTDkuMjUsMTMuNDdMNi41LDE3SDE3LjVMMTMuOTYsMTIuMjlaIi8+PC9zdmc+"
+  strings {
+    en { photos: "photos" }
+    ru { photos: "фото" }
+  }
+  source kb = android.modifiers
+  // Current OpenCode agent mode (plan/build), toggled locally by the keybar button.
+  source agentMode = cmd("cat ~/.config/omalauncher/agent-mode.txt 2>/dev/null || printf 'build'") every 2s optional
+  // Wireless ADB status ("connected ..." / "disconnected"), polled via adb-toggle.
+  source adbOn = cmd("adb-toggle status 2>/dev/null || printf 'disconnected'") every 10s optional
+  // Current prompt name for the prompts button.
+  source promptName = cmd("cat ~/.config/omalauncher/prompts/last.txt 2>/dev/null || printf 'промты'") every 30s optional
+  // Flash indicators for backup/restore buttons (1 for ~2-3s after action).
+  source backupFlash = cmd("f=~/.config/omalauncher/backup-flash.ts; test -f $f && [ $(($(date +%s)-$(cat $f 2>/dev/null || echo 0))) -lt 3 ] && printf 1 || printf 0") every 1s optional
+  source restoreFlash = cmd("f=~/.config/omalauncher/restore-flash.ts; test -f $f && [ $(($(date +%s)-$(cat $f 2>/dev/null || echo 0))) -lt 3 ] && printf 1 || printf 0") every 1s optional
+  source currentProject = cmd("cat ~/.config/omalauncher/current-project.txt 2>/dev/null || printf 'не задан'") every 10s optional
+  // UI language (ru/en/es/zh/hi/ar/pt/de/fr), persisted.
+  source L = cmd("cat ~/.config/omalauncher/keybar-lang.txt 2>/dev/null || printf 'ru'") every 1s optional
+  // Project name slots for native project picker.
+  source proj1 = cmd("project-backup list-name 1 2>/dev/null || true") every 30s optional
+  source proj2 = cmd("project-backup list-name 2 2>/dev/null || true") every 30s optional
+  source proj3 = cmd("project-backup list-name 3 2>/dev/null || true") every 30s optional
+  source proj4 = cmd("project-backup list-name 4 2>/dev/null || true") every 30s optional
+  source proj5 = cmd("project-backup list-name 5 2>/dev/null || true") every 30s optional
+  source proj6 = cmd("project-backup list-name 6 2>/dev/null || true") every 30s optional
+  source proj7 = cmd("project-backup list-name 7 2>/dev/null || true") every 30s optional
+  source proj8 = cmd("project-backup list-name 8 2>/dev/null || true") every 30s optional
+  source proj9 = cmd("project-backup list-name 9 2>/dev/null || true") every 30s optional
+  // The key under the finger, drawn pressed.
+  state down = ""
+  // Menu navigation: root = normal bar; main/oc/chats/proj = menu screens.
+  state screen = "root"
+  state menuPage = 0
+
+  // Root rows (normal keybar). Row 1: menu entry + recent/projects + nav + prompts. Row 2: modifiers/arrows + @ + shell + photos.
+  let two = [
+    [
+      {label: "☰", at: 0, action: "menu", icon: menuIcon},
+      {label: (L ?? "ru") == "en" ? "Recent" : (L ?? "ru") == "es" ? "Recientes" : (L ?? "ru") == "zh" ? "最近" : (L ?? "ru") == "hi" ? "हाल के" : (L ?? "ru") == "ar" ? "الأخيرة" : (L ?? "ru") == "pt" ? "Recentes" : (L ?? "ru") == "de" ? "Zuletzt" : (L ?? "ru") == "fr" ? "Récents" : "недавние", at: 1, key: "ctrl+o", icon: historyIcon},
+      {label: "/", at: 4, key: "/"},
+      {label: "hom", at: 7, key: "home"},
+      {label: "up", at: 10, key: "up", repeats: true, arrow: 0},
+      {label: "end", at: 8, key: "end"},
+      {label: "pgu", at: 13, key: "pgup", repeats: true},
+      {label: "backup", at: 15, runCmd: "project-backup save && date +%s > ~/.config/omalauncher/backup-flash.ts", icon: restoreIcon},
+      {label: "esc", at: 6, key: "esc"}
+    ],
+    [
+      {label: "ctr", at: 2, latch: "ctrl"},
+      {label: "alt", at: 3, latch: "alt"},
+      {label: "!", at: 4, text: "!", icon: consoleIcon},
+      {label: "left", at: 9, key: "left", repeats: true, arrow: -90},
+      {label: "down", at: 11, key: "down", repeats: true, arrow: 180},
+      {label: "right", at: 12, key: "right", repeats: true, arrow: 90},
+      {label: "pgd", at: 14, key: "pgdn", repeats: true},
+      {label: "restore", at: 16, runCmd: "project-backup restore && date +%s > ~/.config/omalauncher/restore-flash.ts", icon: backupIcon},
+      {label: (L ?? "ru") == "en" ? "photos" : (L ?? "ru") == "es" ? "fotos" : (L ?? "ru") == "zh" ? "照片" : (L ?? "ru") == "hi" ? "फ़ोटो" : (L ?? "ru") == "ar" ? "صور" : (L ?? "ru") == "pt" ? "fotos" : (L ?? "ru") == "de" ? "Fotos" : (L ?? "ru") == "fr" ? "photos" : "фото", at: 17, images: true, icon: photo}
+    ]
+  ]
+  let rows = (screenWidth ?? 0) >= 720 && (screenHeight ?? 999) < 500 ? [sortBy(flatten(two), k => k.at)] : two
+
+  // A key that sends as the finger goes down; held with repeats, again every 50 ms after 400 ms.
+  component Plain(k) {
+    Box {
+      fill: true
+      align: center
+      radius: 8 * corners
+      background: down == k.label ? accent : surface
+      border: (k.action == "menu") || (k.label == "backup" && (backupFlash ?? "0") == "1") || (k.label == "restore" && (restoreFlash ?? "0") == "1") ? 2 : 0
+      borderColor: "#0080FF"
+      repeats: k.repeats ?? false
+      onPress: {
+        if repeat == 0 {
+          down = k.label
+          haptic("light")
+        }
+        if k.action == "menu" {
+          screen = "freq"
+          menuPage = 0
+        } else if k.runCmd != null {
+          run(k.runCmd)
+        } else if k.text != null {
+          typeText(k.text)
+        } else {
+          pressKey(k.key)
+        }
+      }
+      onRelease: down = ""
+      if k.arrow != null {
+        Image { src: chevron; size: 20; rotation: k.arrow; tint: down == k.label ? background : foreground; label: k.label }
+      } else if k.icon != null {
+        Image { src: k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
+      } else {
+        Text { text: k.label; font: mono; fontSize: 14; maxLines: 1; align: center; color: down == k.label ? background : foreground }
+      }
+    }
+  }
+
+  // The photo picker opens on a tap, not as the finger goes down: it covers the bar before the finger lifts.
+  component Images(k) {
+    Box {
+      fill: true
+      align: center
+      radius: 8 * corners
+      background: down == k.label ? accent : surface
+      onPress: {
+        down = k.label
+        haptic("light")
+      }
+      onRelease: down = ""
+      onTap: pickImages()
+      Image { src: k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
+    }
+  }
+
+  // ctrl and alt: a tap holds them for the next key, outlined, and a long press until tapped again, filled.
+  component Latched(k) {
+    let held = get(kb ?? {}, k.latch, "off")
+    Box {
+      fill: true
+      align: center
+      radius: 8 * corners
+      background: held == "locked" ? accent : surface
+      border: held == "once" ? 2 : 0
+      borderColor: accent
+      onPress: haptic("light")
+      onTap: latch(k.latch)
+      onLongPress: latch(k.latch, "locked")
+      Text { text: k.label; font: mono; fontSize: 14; align: center; color: held == "locked" ? background : held == "once" ? accent : foreground }
+    }
+  }
+
+  // Menu button: can navigate to a screen, run a key/chord/text, or go back.
+  component MenuBtn(b) {
+    Box {
+      weight: b.weight ?? 1
+      fill: height
+      padding: 3
+      Box {
+        fill: true
+        align: center
+        radius: 8 * corners
+        background: down == b.id ? accent : surface
+        border: b.go != null ? 2 : 0
+        borderColor: "#0080FF"
+        onPress: {
+          down = b.id
+          haptic("light")
+          if b.go == "root" {
+            screen = "root"
+            menuPage = 0
+          } else if b.go == "back" {
+            if menuPage > 0 {
+              menuPage = menuPage - 1
+            } else {
+              screen = b.parent ?? "root"
+              menuPage = 0
+            }
+          } else if b.go == "next" {
+            menuPage = menuPage + 1
+          } else if b.go != null {
+            screen = b.go
+            menuPage = 0
+          } else if b.palette != null {
+            pressKey("ctrl+p")
+          } else if b.runCmd != null {
+            run(b.runCmd)
+          } else if b.key != null {
+            pressKey(b.key)
+          } else if b.text != null {
+            typeText(b.text)
+          }
+          if (b.leaf ?? false) && (b.tapKey == null) && (b.palette == null) {
+            screen = "root"
+            menuPage = 0
+          }
+        }
+        onRelease: down = ""
+        onTap: {
+          if b.palette != null {
+            typeText(b.palette)
+            if b.leaf ?? false {
+              screen = "root"
+              menuPage = 0
+            }
+          } else if b.tapKey != null {
+            pressKey(b.tapKey)
+            if b.leaf ?? false {
+              screen = "root"
+              menuPage = 0
+            }
+          }
+        }
+        if b.icon != null {
+          Image { src: b.icon; size: 20; tint: down == b.id ? background : foreground; label: b.label }
+        } else {
+          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 14; maxLines: 1; align: center; color: down == b.id ? background : foreground }
+        }
+      }
+    }
+  }
+
+  // Small fixed-width menu button.
+  component MenuBtnFixed(b) {
+    Box {
+      width: b.width ?? 52
+      fill: height
+      padding: 3
+      Box {
+        fill: true
+        align: center
+        radius: 8 * corners
+        background: down == b.id ? accent : surface
+        border: b.go != null ? 2 : 0
+        borderColor: "#0080FF"
+        onPress: {
+          down = b.id
+          haptic("light")
+          if b.go == "root" {
+            screen = "root"
+            menuPage = 0
+          } else if b.go == "back" {
+            if menuPage > 0 {
+              menuPage = menuPage - 1
+            } else {
+              screen = b.parent ?? "root"
+              menuPage = 0
+            }
+          } else if b.go == "next" {
+            menuPage = menuPage + 1
+          } else if b.go != null {
+            screen = b.go
+            menuPage = 0
+          } else if b.key != null {
+            pressKey(b.key)
+          } else if b.text != null {
+            typeText(b.text)
+          }
+          if (b.leaf ?? false) && (b.tapKey == null) {
+            screen = "root"
+            menuPage = 0
+          }
+        }
+        onRelease: down = ""
+        onTap: {
+          if b.tapKey != null {
+            pressKey(b.tapKey)
+            if b.leaf ?? false {
+              screen = "root"
+              menuPage = 0
+            }
+          }
+        }
+        if b.icon != null {
+          Image { src: b.icon; size: 20; tint: down == b.id ? background : foreground; label: b.label }
+        } else {
+          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 14; maxLines: 1; align: center; color: down == b.id ? background : foreground }
+        }
+      }
+    }
+  }
+
+
+  component ProjPickBtn(id, name) {
+    Box {
+      weight: 1
+      fill: height
+      padding: 3
+      Box {
+        fill: true
+        align: center
+        radius: 8 * corners
+        background: down == id ? accent : (name != "" && name == currentProject ? surface : surface)
+        border: (name != "" && name == currentProject) ? 2 : 0
+        borderColor: "#0080FF"
+        onPress: {
+          down = id
+          haptic("light")
+        }
+        onRelease: down = ""
+        onTap: {
+          if name != "" {
+            run("project-backup set ${sh(name)}")
+            screen = "root"
+            menuPage = 0
+          }
+        }
+        Text { text: name == "" ? "-" : name; font: mono; fontSize: 13; maxLines: 1; align: center; color: down == id ? background : (name == "" ? border : foreground) }
+      }
+    }
+  }
+
+  component LangPickBtn(id, code, name) {
+    Box {
+      weight: 1
+      fill: height
+      padding: 3
+      Box {
+        fill: true
+        align: center
+        radius: 8 * corners
+        background: down == id ? accent : surface
+        border: (L ?? "ru") == code ? 2 : 0
+        borderColor: "#0080FF"
+        onPress: {
+          down = id
+          haptic("light")
+        }
+        onRelease: down = ""
+        onTap: {
+          run("printf '%s' ${sh(code)} > ~/.config/omalauncher/keybar-lang.txt")
+          screen = "root"
+          menuPage = 0
+        }
+        Text { text: name; font: mono; fontSize: 13; maxLines: 1; align: center; color: down == id ? background : foreground }
+      }
+    }
+  }
+  // Framed like the tiles above it, by the terminal key bar's gaps and border width in settings › style: gapsOut to the
+  // screen's sides and the keyboard. 6 between the keys and to the frame, half of it around each key.
+  Column {
+    padding: [gapsOut, 0, gapsOut, gapsOut]
+    gap: 0
+    Column {
+      gap: 0
+      padding: 3
+      background: background
+      border: borderWidth
+      borderColor: border
+      radius: 12 * corners
+
+      if screen == "root" {
+        for row in rows {
+          Row {
+            height: 40
+            gap: 0
+            for k in row {
+              Box {
+                weight: k.weight ?? 1
+                fill: height
+                padding: 3
+                if k.latch != null {
+                  Latched { k: k }
+                } else if k.images ?? false {
+                  Images { k: k }
+                } else {
+                  Plain { k: k }
+                }
+              }
+            }
+          }
+        }
+        Row {
+          height: 40
+          gap: 0
+          Box {
+            width: 52
+            fill: height
+            padding: 3
+            Box {
+              fill: true
+              align: center
+              radius: 8 * corners
+              background: down == "adb" ? accent : surface
+              border: startsWith(adbOn ?? "", "connected") ? 2 : 0
+              borderColor: "#0080FF"
+              onPress: {
+                down = "adb"
+                haptic("light")
+                run("adb-toggle toggle")
+              }
+              onRelease: down = ""
+              Text { text: "ADB"; font: mono; fontSize: 14; maxLines: 1; align: center; color: down == "adb" ? background : foreground }
+            }
+          }
+          Box {
+            weight: 1
+            fill: height
+            padding: 3
+            Box {
+              fill: true
+              align: center
+              radius: 8 * corners
+              background: down == "proj" ? accent : surface
+              border: 2
+              borderColor: "#0080FF"
+              onPress: {
+                down = "proj"
+                haptic("light")
+              }
+              onRelease: down = ""
+              onTap: {
+                screen = "proj"
+                menuPage = 0
+              }
+              Text { text: "${currentProject ?? ((L ?? "ru") == "en" ? "project" : (L ?? "ru") == "es" ? "proyecto" : (L ?? "ru") == "zh" ? "项目" : (L ?? "ru") == "hi" ? "प्रोजेक्ट" : (L ?? "ru") == "ar" ? "مشروع" : (L ?? "ru") == "pt" ? "projeto" : (L ?? "ru") == "de" ? "Projekt" : (L ?? "ru") == "fr" ? "projet" : "проект")}"; font: mono; fontSize: 14; maxLines: 1; align: center; color: down == "proj" ? background : foreground }
+            }
+          }
+          Box {
+            width: 48
+            fill: height
+            padding: 3
+            Box {
+              fill: true
+              align: center
+              radius: 8 * corners
+              background: down == "agent" ? "#005FCC" : surface
+              onPress: {
+                down = "agent"
+                haptic("light")
+                run("toggle-agent-mode")
+                pressKey("shift+tab")
+              }
+              onRelease: down = ""
+              Image { src: robotIcon; size: 20; tint: down == "agent" ? "#FFFFFF" : foreground; label: (L ?? "ru") == "en" ? "agent" : (L ?? "ru") == "es" ? "agente" : (L ?? "ru") == "zh" ? "代理" : (L ?? "ru") == "hi" ? "एजेंट" : (L ?? "ru") == "ar" ? "وكيل" : (L ?? "ru") == "pt" ? "agente" : (L ?? "ru") == "de" ? "Agent" : (L ?? "ru") == "fr" ? "agent" : "агент" }
+            }
+          }
+          Box {
+            width: 48
+            fill: height
+            padding: 3
+            Box {
+              fill: true
+              align: center
+              radius: 8 * corners
+              background: down == "chats" ? accent : surface
+              onPress: {
+                down = "chats"
+                haptic("light")
+                pressKey("ctrl+x")
+              }
+              onRelease: down = ""
+              onTap: pressKey("l")
+              Image { src: forumIcon; size: 20; tint: down == "chats" ? background : foreground; label: (L ?? "ru") == "en" ? "chats" : (L ?? "ru") == "es" ? "chats" : (L ?? "ru") == "zh" ? "聊天" : (L ?? "ru") == "hi" ? "चैट" : (L ?? "ru") == "ar" ? "دردشات" : (L ?? "ru") == "pt" ? "chats" : (L ?? "ru") == "de" ? "Chats" : (L ?? "ru") == "fr" ? "chats" : "чаты" }
+            }
+          }
+          Box {
+            width: 48
+            fill: height
+            padding: 3
+            Box {
+              fill: true
+              align: center
+              radius: 8 * corners
+              background: down == "send" ? "#005FCC" : "#0080FF"
+              onPress: {
+                down = "send"
+                haptic("light")
+                pressKey("alt+enter")
+              }
+              onRelease: down = ""
+              Text { text: ">>"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: "#FFFFFF" }
+            }
+          }
+        }
+      }
+
+      if screen == "freq" {
+        Row {
+          height: 40
+          gap: 0
+          MenuBtnFixed { b: {id: "back-freq", label: "<=", width: 48, go: "root"} }
+          MenuBtnFixed { b: {id: "to-menu", label: (L ?? "ru") == "en" ? "menu" : (L ?? "ru") == "es" ? "menú" : (L ?? "ru") == "zh" ? "菜单" : (L ?? "ru") == "hi" ? "मेनू" : (L ?? "ru") == "ar" ? "قائمة" : (L ?? "ru") == "pt" ? "menu" : (L ?? "ru") == "de" ? "Menü" : (L ?? "ru") == "fr" ? "menu" : "меню", width: 64, go: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Frequent" : (L ?? "ru") == "es" ? "Frecuentes" : (L ?? "ru") == "zh" ? "常用" : (L ?? "ru") == "hi" ? "अक्सर" : (L ?? "ru") == "ar" ? "الشائعة" : (L ?? "ru") == "pt" ? "Frequentes" : (L ?? "ru") == "de" ? "Häufig" : (L ?? "ru") == "fr" ? "Fréquents" : "Частые"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-freq", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-freq", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "fq-new", label: (L ?? "ru") == "en" ? "New chat" : (L ?? "ru") == "es" ? "Nuevo chat" : (L ?? "ru") == "zh" ? "新聊天" : (L ?? "ru") == "hi" ? "नई चैट" : (L ?? "ru") == "ar" ? "محادثة جديدة" : (L ?? "ru") == "pt" ? "Novo chat" : (L ?? "ru") == "de" ? "Neuer Chat" : (L ?? "ru") == "fr" ? "Nouveau chat" : "новый чат", key: "ctrl+x", tapKey: "n", leaf: true} }
+          MenuBtn { b: {id: "fq-undo", label: (L ?? "ru") == "en" ? "Undo" : (L ?? "ru") == "es" ? "Deshacer" : (L ?? "ru") == "zh" ? "撤销" : (L ?? "ru") == "hi" ? "पूर्ववत" : (L ?? "ru") == "ar" ? "تراجع" : (L ?? "ru") == "pt" ? "Desfazer" : (L ?? "ru") == "de" ? "Rückgängig" : (L ?? "ru") == "fr" ? "Annuler" : "отмена", key: "ctrl+x", tapKey: "u", leaf: true} }
+          MenuBtn { b: {id: "fq-redo", label: (L ?? "ru") == "en" ? "Redo" : (L ?? "ru") == "es" ? "Rehacer" : (L ?? "ru") == "zh" ? "重做" : (L ?? "ru") == "hi" ? "फिर करें" : (L ?? "ru") == "ar" ? "إعادة" : (L ?? "ru") == "pt" ? "Refazer" : (L ?? "ru") == "de" ? "Wiederholen" : (L ?? "ru") == "fr" ? "Rétablir" : "повтор", key: "ctrl+x", tapKey: "r", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "fq-compact", label: (L ?? "ru") == "en" ? "Compact" : (L ?? "ru") == "es" ? "Compactar" : (L ?? "ru") == "zh" ? "压缩" : (L ?? "ru") == "hi" ? "संक्षिप्त" : (L ?? "ru") == "ar" ? "ضغط" : (L ?? "ru") == "pt" ? "Compactar" : (L ?? "ru") == "de" ? "Kompakt" : (L ?? "ru") == "fr" ? "Compacter" : "сжать", key: "ctrl+x", tapKey: "c", leaf: true} }
+          MenuBtn { b: {id: "fq-model", label: (L ?? "ru") == "en" ? "Model" : (L ?? "ru") == "es" ? "Modelo" : (L ?? "ru") == "zh" ? "模型" : (L ?? "ru") == "hi" ? "मॉडल" : (L ?? "ru") == "ar" ? "النموذج" : (L ?? "ru") == "pt" ? "Modelo" : (L ?? "ru") == "de" ? "Modell" : (L ?? "ru") == "fr" ? "Modèle" : "модель", key: "ctrl+x", tapKey: "m", leaf: true} }
+          MenuBtn { b: {id: "fq-palette", label: (L ?? "ru") == "en" ? "Commands" : (L ?? "ru") == "es" ? "Comandos" : (L ?? "ru") == "zh" ? "命令" : (L ?? "ru") == "hi" ? "कमांड" : (L ?? "ru") == "ar" ? "الأوامر" : (L ?? "ru") == "pt" ? "Comandos" : (L ?? "ru") == "de" ? "Befehle" : (L ?? "ru") == "fr" ? "Commandes" : "команды", key: "ctrl+p", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "fq-variant", label: (L ?? "ru") == "en" ? "Variant" : (L ?? "ru") == "es" ? "Variante" : (L ?? "ru") == "zh" ? "变体" : (L ?? "ru") == "hi" ? "वेरिएंट" : (L ?? "ru") == "ar" ? "البديل" : (L ?? "ru") == "pt" ? "Variante" : (L ?? "ru") == "de" ? "Variante" : (L ?? "ru") == "fr" ? "Variante" : "вариант", key: "ctrl+t", leaf: true} }
+          MenuBtn { b: {id: "fq-prompt", label: (L ?? "ru") == "en" ? "Prompts" : (L ?? "ru") == "es" ? "Prompts" : (L ?? "ru") == "zh" ? "提示词" : (L ?? "ru") == "hi" ? "प्रॉम्प्ट" : (L ?? "ru") == "ar" ? "الموجهات" : (L ?? "ru") == "pt" ? "Prompts" : (L ?? "ru") == "de" ? "Prompts" : (L ?? "ru") == "fr" ? "Prompts" : "промты", text: "/promt ", leaf: true} }
+          MenuBtn { b: {id: "fq-agents", label: (L ?? "ru") == "en" ? "Agents" : (L ?? "ru") == "es" ? "Agentes" : (L ?? "ru") == "zh" ? "代理们" : (L ?? "ru") == "hi" ? "एजेंट्स" : (L ?? "ru") == "ar" ? "الوكلاء" : (L ?? "ru") == "pt" ? "Agentes" : (L ?? "ru") == "de" ? "Agenten" : (L ?? "ru") == "fr" ? "Agents" : "агенты", key: "ctrl+x", tapKey: "a", leaf: true} }
+        }
+      }
+
+      if screen == "main" && menuPage == 0 {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-main", label: "<=", width: 48, go: "freq"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Menu" : (L ?? "ru") == "es" ? "Menú" : (L ?? "ru") == "zh" ? "菜单" : (L ?? "ru") == "hi" ? "मेनू" : (L ?? "ru") == "ar" ? "القائمة" : (L ?? "ru") == "pt" ? "Menu" : (L ?? "ru") == "de" ? "Menü" : (L ?? "ru") == "fr" ? "Menu" : "Меню"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-main", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-main", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "m-session", label: (L ?? "ru") == "en" ? "Session" : (L ?? "ru") == "es" ? "Sesión" : (L ?? "ru") == "zh" ? "会话" : (L ?? "ru") == "hi" ? "सत्र" : (L ?? "ru") == "ar" ? "الجلسة" : (L ?? "ru") == "pt" ? "Sessão" : (L ?? "ru") == "de" ? "Sitzung" : (L ?? "ru") == "fr" ? "Session" : "Сессия", go: "session"} }
+          MenuBtn { b: {id: "m-agent", label: (L ?? "ru") == "en" ? "Agent" : (L ?? "ru") == "es" ? "Agente" : (L ?? "ru") == "zh" ? "代理" : (L ?? "ru") == "hi" ? "एजेंट" : (L ?? "ru") == "ar" ? "الوكيل" : (L ?? "ru") == "pt" ? "Agente" : (L ?? "ru") == "de" ? "Agent" : (L ?? "ru") == "fr" ? "Agent" : "Агент", go: "agent"} }
+          MenuBtn { b: {id: "m-prompt", label: (L ?? "ru") == "en" ? "Prompt" : (L ?? "ru") == "es" ? "Prompt" : (L ?? "ru") == "zh" ? "提示" : (L ?? "ru") == "hi" ? "प्रॉम्प्ट" : (L ?? "ru") == "ar" ? "الموجه" : (L ?? "ru") == "pt" ? "Prompt" : (L ?? "ru") == "de" ? "Prompt" : (L ?? "ru") == "fr" ? "Prompt" : "Запрос", go: "prompt"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "m-settings", label: (L ?? "ru") == "en" ? "Settings" : (L ?? "ru") == "es" ? "Ajustes" : (L ?? "ru") == "zh" ? "设置" : (L ?? "ru") == "hi" ? "सेटिंग्स" : (L ?? "ru") == "ar" ? "الإعدادات" : (L ?? "ru") == "pt" ? "Ajustes" : (L ?? "ru") == "de" ? "Einstellungen" : (L ?? "ru") == "fr" ? "Réglages" : "Настройки", go: "settings"} }
+          MenuBtn { b: {id: "m-vcs", label: "VCS", go: "vcs"} }
+          MenuBtn { b: {id: "m-system", label: (L ?? "ru") == "en" ? "System" : (L ?? "ru") == "es" ? "Sistema" : (L ?? "ru") == "zh" ? "系统" : (L ?? "ru") == "hi" ? "सिस्टम" : (L ?? "ru") == "ar" ? "النظام" : (L ?? "ru") == "pt" ? "Sistema" : (L ?? "ru") == "de" ? "System" : (L ?? "ru") == "fr" ? "Système" : "Система", go: "system"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "m-integration", label: (L ?? "ru") == "en" ? "Integration" : (L ?? "ru") == "es" ? "Integración" : (L ?? "ru") == "zh" ? "集成" : (L ?? "ru") == "hi" ? "इंटीग्रेशन" : (L ?? "ru") == "ar" ? "التكامل" : (L ?? "ru") == "pt" ? "Integração" : (L ?? "ru") == "de" ? "Integration" : (L ?? "ru") == "fr" ? "Intégration" : "Интеграция", go: "integration"} }
+          MenuBtn { b: {id: "m-proj", label: (L ?? "ru") == "en" ? "Projects" : (L ?? "ru") == "es" ? "Proyectos" : (L ?? "ru") == "zh" ? "项目" : (L ?? "ru") == "hi" ? "प्रोजेक्ट" : (L ?? "ru") == "ar" ? "المشاريع" : (L ?? "ru") == "pt" ? "Projetos" : (L ?? "ru") == "de" ? "Projekte" : (L ?? "ru") == "fr" ? "Projets" : "Проекты", go: "proj"} }
+          Row { weight: 1; fill: height; gap: 0
+            Box {
+              weight: 1
+              fill: height
+              padding: 3
+              Box {
+                fill: true
+                align: center
+                radius: 8 * corners
+                background: down == "m-help" ? accent : surface
+                onPress: {
+                  down = "m-help"
+                  haptic("light")
+                  run("l=$(cat ~/.config/omalauncher/keybar-lang.txt 2>/dev/null || printf ru); [ -f ~/.config/omalauncher/o-keybar/docs/help-$l.md ] || l=ru; omarchy-edit ~/.config/omalauncher/o-keybar/docs/help-$l.md")
+                  screen = "root"
+                  menuPage = 0
+                }
+                onRelease: down = ""
+                Text { text: (L ?? "ru") == "en" ? "Help" : (L ?? "ru") == "es" ? "Ayuda" : (L ?? "ru") == "zh" ? "帮助" : (L ?? "ru") == "hi" ? "मदद" : (L ?? "ru") == "ar" ? "مساعدة" : (L ?? "ru") == "pt" ? "Ajuda" : (L ?? "ru") == "de" ? "Hilfe" : (L ?? "ru") == "fr" ? "Aide" : "Справка"; font: mono; fontSize: 13; maxLines: 1; align: center; color: down == "m-help" ? background : foreground }
+              }
+            }
+            Box {
+              weight: 1
+              fill: height
+              padding: 3
+              Box {
+                fill: true
+                align: center
+                radius: 8 * corners
+                background: down == "m-lang" ? accent : surface
+                border: 2
+                borderColor: "#0080FF"
+                onPress: {
+                  down = "m-lang"
+                  haptic("light")
+                  screen = "lang"
+                  menuPage = 0
+                }
+                onRelease: down = ""
+                Text { text: (L ?? "ru") == "en" ? "Lang" : (L ?? "ru") == "es" ? "Idioma" : (L ?? "ru") == "zh" ? "语言" : (L ?? "ru") == "hi" ? "भाषा" : (L ?? "ru") == "ar" ? "لغة" : (L ?? "ru") == "pt" ? "Idioma" : (L ?? "ru") == "de" ? "Sprache" : (L ?? "ru") == "fr" ? "Langue" : "Язык"; font: mono; fontSize: 13; maxLines: 1; align: center; color: down == "m-lang" ? background : foreground }
+              }
+            }
+          }
+        }
+      }
+
+      if screen == "session" && menuPage == 0 {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-session", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Session" : (L ?? "ru") == "es" ? "Sesión" : (L ?? "ru") == "zh" ? "会话" : (L ?? "ru") == "hi" ? "सत्र" : (L ?? "ru") == "ar" ? "الجلسة" : (L ?? "ru") == "pt" ? "Sessão" : (L ?? "ru") == "de" ? "Sitzung" : (L ?? "ru") == "fr" ? "Session" : "Сессия"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-session", label: "=>", width: 48, go: "next"} }
+          MenuBtnFixed { b: {id: "esc-session", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-new", label: (L ?? "ru") == "en" ? "New" : (L ?? "ru") == "es" ? "Nuevo" : (L ?? "ru") == "zh" ? "新建" : (L ?? "ru") == "hi" ? "नया" : (L ?? "ru") == "ar" ? "جديد" : (L ?? "ru") == "pt" ? "Novo" : (L ?? "ru") == "de" ? "Neu" : (L ?? "ru") == "fr" ? "Nouveau" : "новый", key: "ctrl+x", tapKey: "n", leaf: true} }
+          MenuBtn { b: {id: "s-list", label: (L ?? "ru") == "en" ? "Sessions" : (L ?? "ru") == "es" ? "Sesiones" : (L ?? "ru") == "zh" ? "会话列表" : (L ?? "ru") == "hi" ? "सत्र" : (L ?? "ru") == "ar" ? "الجلسات" : (L ?? "ru") == "pt" ? "Sessões" : (L ?? "ru") == "de" ? "Sitzungen" : (L ?? "ru") == "fr" ? "Sessions" : "сессии", key: "ctrl+x", tapKey: "l", leaf: true} }
+          MenuBtn { b: {id: "s-recent", label: (L ?? "ru") == "en" ? "Recent" : (L ?? "ru") == "es" ? "Recientes" : (L ?? "ru") == "zh" ? "最近" : (L ?? "ru") == "hi" ? "हाल के" : (L ?? "ru") == "ar" ? "الأخيرة" : (L ?? "ru") == "pt" ? "Recentes" : (L ?? "ru") == "de" ? "Zuletzt" : (L ?? "ru") == "fr" ? "Récents" : "недавние", key: "ctrl+o", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-undo", label: (L ?? "ru") == "en" ? "Undo" : (L ?? "ru") == "es" ? "Deshacer" : (L ?? "ru") == "zh" ? "撤销" : (L ?? "ru") == "hi" ? "पूर्ववत" : (L ?? "ru") == "ar" ? "تراجع" : (L ?? "ru") == "pt" ? "Desfazer" : (L ?? "ru") == "de" ? "Rückgängig" : (L ?? "ru") == "fr" ? "Annuler" : "отмена", key: "ctrl+x", tapKey: "u", leaf: true} }
+          MenuBtn { b: {id: "s-redo", label: (L ?? "ru") == "en" ? "Redo" : (L ?? "ru") == "es" ? "Rehacer" : (L ?? "ru") == "zh" ? "重做" : (L ?? "ru") == "hi" ? "फिर करें" : (L ?? "ru") == "ar" ? "إعادة" : (L ?? "ru") == "pt" ? "Refazer" : (L ?? "ru") == "de" ? "Wiederholen" : (L ?? "ru") == "fr" ? "Rétablir" : "повтор", key: "ctrl+x", tapKey: "r", leaf: true} }
+          MenuBtn { b: {id: "s-compact", label: (L ?? "ru") == "en" ? "Compact" : (L ?? "ru") == "es" ? "Compactar" : (L ?? "ru") == "zh" ? "压缩" : (L ?? "ru") == "hi" ? "संक्षिप्त" : (L ?? "ru") == "ar" ? "ضغط" : (L ?? "ru") == "pt" ? "Compactar" : (L ?? "ru") == "de" ? "Kompakt" : (L ?? "ru") == "fr" ? "Compacter" : "сжать", key: "ctrl+x", tapKey: "c", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-rename", label: (L ?? "ru") == "en" ? "Rename" : (L ?? "ru") == "es" ? "Renombrar" : (L ?? "ru") == "zh" ? "重命名" : (L ?? "ru") == "hi" ? "नाम बदलें" : (L ?? "ru") == "ar" ? "إعادة تسمية" : (L ?? "ru") == "pt" ? "Renomear" : (L ?? "ru") == "de" ? "Umbenennen" : (L ?? "ru") == "fr" ? "Renommer" : "переимен.", key: "ctrl+r", leaf: true} }
+          MenuBtn { b: {id: "s-export", label: (L ?? "ru") == "en" ? "Export" : (L ?? "ru") == "es" ? "Exportar" : (L ?? "ru") == "zh" ? "导出" : (L ?? "ru") == "hi" ? "निर्यात" : (L ?? "ru") == "ar" ? "تصدير" : (L ?? "ru") == "pt" ? "Exportar" : (L ?? "ru") == "de" ? "Export" : (L ?? "ru") == "fr" ? "Exporter" : "экспорт", key: "ctrl+x", tapKey: "x", leaf: true} }
+          MenuBtn { b: {id: "s-timeline", label: (L ?? "ru") == "en" ? "Timeline" : (L ?? "ru") == "es" ? "Cronología" : (L ?? "ru") == "zh" ? "时间线" : (L ?? "ru") == "hi" ? "टाइमलाइन" : (L ?? "ru") == "ar" ? "الجدول" : (L ?? "ru") == "pt" ? "Linha do tempo" : (L ?? "ru") == "de" ? "Zeitachse" : (L ?? "ru") == "fr" ? "Chronologie" : "таймлайн", key: "ctrl+x", tapKey: "g", leaf: true} }
+        }
+      }
+
+      if screen == "session" && menuPage == 1 {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-session2", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Session 2" : (L ?? "ru") == "es" ? "Sesión 2" : (L ?? "ru") == "zh" ? "会话 2" : (L ?? "ru") == "hi" ? "सत्र 2" : (L ?? "ru") == "ar" ? "الجلسة 2" : (L ?? "ru") == "pt" ? "Sessão 2" : (L ?? "ru") == "de" ? "Sitzung 2" : (L ?? "ru") == "fr" ? "Session 2" : "Сессия 2"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-session2", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-session2", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-find", label: (L ?? "ru") == "en" ? "Search" : (L ?? "ru") == "es" ? "Buscar" : (L ?? "ru") == "zh" ? "搜索" : (L ?? "ru") == "hi" ? "खोज" : (L ?? "ru") == "ar" ? "بحث" : (L ?? "ru") == "pt" ? "Buscar" : (L ?? "ru") == "de" ? "Suche" : (L ?? "ru") == "fr" ? "Recherche" : "поиск", key: "ctrl+x", tapKey: "f", leaf: true} }
+          MenuBtn { b: {id: "s-interrupt", label: (L ?? "ru") == "en" ? "Interrupt" : (L ?? "ru") == "es" ? "Interrumpir" : (L ?? "ru") == "zh" ? "中断" : (L ?? "ru") == "hi" ? "रोकें" : (L ?? "ru") == "ar" ? "إيقاف" : (L ?? "ru") == "pt" ? "Interromper" : (L ?? "ru") == "de" ? "Abbrechen" : (L ?? "ru") == "fr" ? "Interrompre" : "прервать", key: "escape", leaf: true} }
+          MenuBtn { b: {id: "s-close", label: (L ?? "ru") == "en" ? "Close tab" : (L ?? "ru") == "es" ? "Cerrar pestaña" : (L ?? "ru") == "zh" ? "关闭标签" : (L ?? "ru") == "hi" ? "टैब बंद" : (L ?? "ru") == "ar" ? "إغلاق تبويب" : (L ?? "ru") == "pt" ? "Fechar aba" : (L ?? "ru") == "de" ? "Tab schließen" : (L ?? "ru") == "fr" ? "Fermer onglet" : "закр.таб", key: "ctrl+x", tapKey: "w", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-copy", label: (L ?? "ru") == "en" ? "Copy" : (L ?? "ru") == "es" ? "Copiar" : (L ?? "ru") == "zh" ? "复制" : (L ?? "ru") == "hi" ? "कॉपी" : (L ?? "ru") == "ar" ? "نسخ" : (L ?? "ru") == "pt" ? "Copiar" : (L ?? "ru") == "de" ? "Kopie" : (L ?? "ru") == "fr" ? "Copier" : "копия", palette: "copy", leaf: true} }
+          MenuBtn { b: {id: "s-move", label: (L ?? "ru") == "en" ? "Move" : (L ?? "ru") == "es" ? "Mover" : (L ?? "ru") == "zh" ? "移动" : (L ?? "ru") == "hi" ? "स्थानांतरित" : (L ?? "ru") == "ar" ? "نقل" : (L ?? "ru") == "pt" ? "Mover" : (L ?? "ru") == "de" ? "Verschieben" : (L ?? "ru") == "fr" ? "Déplacer" : "перенести", palette: "move", leaf: true} }
+          MenuBtn { b: {id: "s-delete", label: (L ?? "ru") == "en" ? "Delete" : (L ?? "ru") == "es" ? "Eliminar" : (L ?? "ru") == "zh" ? "删除" : (L ?? "ru") == "hi" ? "हटाएं" : (L ?? "ru") == "ar" ? "حذف" : (L ?? "ru") == "pt" ? "Excluir" : (L ?? "ru") == "de" ? "Löschen" : (L ?? "ru") == "fr" ? "Supprimer" : "удалить", key: "ctrl+d", leaf: true} }
+        }
+      }
+
+      if screen == "agent" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-agent", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Agent" : (L ?? "ru") == "es" ? "Agente" : (L ?? "ru") == "zh" ? "代理" : (L ?? "ru") == "hi" ? "एजेंट" : (L ?? "ru") == "ar" ? "الوكيل" : (L ?? "ru") == "pt" ? "Agente" : (L ?? "ru") == "de" ? "Agent" : (L ?? "ru") == "fr" ? "Agent" : "Агент"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-agent", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-agent", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "a-model", label: (L ?? "ru") == "en" ? "Model" : (L ?? "ru") == "es" ? "Modelo" : (L ?? "ru") == "zh" ? "模型" : (L ?? "ru") == "hi" ? "मॉडल" : (L ?? "ru") == "ar" ? "النموذج" : (L ?? "ru") == "pt" ? "Modelo" : (L ?? "ru") == "de" ? "Modell" : (L ?? "ru") == "fr" ? "Modèle" : "модель", key: "ctrl+x", tapKey: "m", leaf: true} }
+          MenuBtn { b: {id: "a-variant", label: (L ?? "ru") == "en" ? "Variant" : (L ?? "ru") == "es" ? "Variante" : (L ?? "ru") == "zh" ? "变体" : (L ?? "ru") == "hi" ? "वेरिएंट" : (L ?? "ru") == "ar" ? "البديل" : (L ?? "ru") == "pt" ? "Variante" : (L ?? "ru") == "de" ? "Variante" : (L ?? "ru") == "fr" ? "Variante" : "вариант", key: "ctrl+t", leaf: true} }
+          MenuBtn { b: {id: "a-cycle", label: (L ?? "ru") == "en" ? "Agent cycle" : (L ?? "ru") == "es" ? "Ciclo agente" : (L ?? "ru") == "zh" ? "切换代理" : (L ?? "ru") == "hi" ? "एजेंट चक्र" : (L ?? "ru") == "ar" ? "دورة الوكيل" : (L ?? "ru") == "pt" ? "Ciclo agente" : (L ?? "ru") == "de" ? "Agent-Zyklus" : (L ?? "ru") == "fr" ? "Cycle agent" : "цикл агента", key: "shift+tab", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "a-list", label: (L ?? "ru") == "en" ? "Agents" : (L ?? "ru") == "es" ? "Agentes" : (L ?? "ru") == "zh" ? "代理们" : (L ?? "ru") == "hi" ? "एजेंट्स" : (L ?? "ru") == "ar" ? "الوكلاء" : (L ?? "ru") == "pt" ? "Agentes" : (L ?? "ru") == "de" ? "Agenten" : (L ?? "ru") == "fr" ? "Agents" : "агенты", key: "ctrl+x", tapKey: "a", leaf: true} }
+          MenuBtn { b: {id: "a-cmd", label: (L ?? "ru") == "en" ? "Commands" : (L ?? "ru") == "es" ? "Comandos" : (L ?? "ru") == "zh" ? "命令" : (L ?? "ru") == "hi" ? "कमांड" : (L ?? "ru") == "ar" ? "الأوامر" : (L ?? "ru") == "pt" ? "Comandos" : (L ?? "ru") == "de" ? "Befehle" : (L ?? "ru") == "fr" ? "Commandes" : "команды", key: "ctrl+p", leaf: true} }
+          MenuBtn { b: {id: "a-status", label: (L ?? "ru") == "en" ? "Status" : (L ?? "ru") == "es" ? "Estado" : (L ?? "ru") == "zh" ? "状态" : (L ?? "ru") == "hi" ? "स्थिति" : (L ?? "ru") == "ar" ? "الحالة" : (L ?? "ru") == "pt" ? "Status" : (L ?? "ru") == "de" ? "Status" : (L ?? "ru") == "fr" ? "Statut" : "статус", key: "ctrl+x", tapKey: "s", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "a-provider", label: (L ?? "ru") == "en" ? "Provider" : (L ?? "ru") == "es" ? "Proveedor" : (L ?? "ru") == "zh" ? "提供商" : (L ?? "ru") == "hi" ? "प्रदाता" : (L ?? "ru") == "ar" ? "المزود" : (L ?? "ru") == "pt" ? "Provedor" : (L ?? "ru") == "de" ? "Anbieter" : (L ?? "ru") == "fr" ? "Fournisseur" : "провайдер", palette: "provider", leaf: true} }
+          MenuBtn { b: {id: "a-mcp", label: "MCP", palette: "mcp", leaf: true} }
+          MenuBtn { b: {id: "a-usage", label: (L ?? "ru") == "en" ? "Limits" : (L ?? "ru") == "es" ? "Límites" : (L ?? "ru") == "zh" ? "限额" : (L ?? "ru") == "hi" ? "सीमाएं" : (L ?? "ru") == "ar" ? "الحدود" : (L ?? "ru") == "pt" ? "Limites" : (L ?? "ru") == "de" ? "Limits" : (L ?? "ru") == "fr" ? "Limites" : "лимиты", palette: "usage", leaf: true} }
+        }
+      }
+
+      if screen == "prompt" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-prompt", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Prompt" : (L ?? "ru") == "es" ? "Prompt" : (L ?? "ru") == "zh" ? "提示" : (L ?? "ru") == "hi" ? "प्रॉम्प्ट" : (L ?? "ru") == "ar" ? "الموجه" : (L ?? "ru") == "pt" ? "Prompt" : (L ?? "ru") == "de" ? "Prompt" : (L ?? "ru") == "fr" ? "Prompt" : "Запрос"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-prompt", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-prompt", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "p-promts", label: (L ?? "ru") == "en" ? "Prompts" : (L ?? "ru") == "es" ? "Prompts" : (L ?? "ru") == "zh" ? "提示词" : (L ?? "ru") == "hi" ? "प्रॉम्प्ट" : (L ?? "ru") == "ar" ? "الموجهات" : (L ?? "ru") == "pt" ? "Prompts" : (L ?? "ru") == "de" ? "Prompts" : (L ?? "ru") == "fr" ? "Prompts" : "промты", text: "/promt ", leaf: true} }
+          MenuBtn { b: {id: "p-editor", label: (L ?? "ru") == "en" ? "Editor" : (L ?? "ru") == "es" ? "Editor" : (L ?? "ru") == "zh" ? "编辑器" : (L ?? "ru") == "hi" ? "एडिटर" : (L ?? "ru") == "ar" ? "المحرر" : (L ?? "ru") == "pt" ? "Editor" : (L ?? "ru") == "de" ? "Editor" : (L ?? "ru") == "fr" ? "Éditeur" : "редактор", key: "ctrl+x", tapKey: "e", leaf: true} }
+          MenuBtn { b: {id: "p-clear", label: (L ?? "ru") == "en" ? "Clear" : (L ?? "ru") == "es" ? "Limpiar" : (L ?? "ru") == "zh" ? "清空" : (L ?? "ru") == "hi" ? "साफ़ करें" : (L ?? "ru") == "ar" ? "مسح" : (L ?? "ru") == "pt" ? "Limpar" : (L ?? "ru") == "de" ? "Leeren" : (L ?? "ru") == "fr" ? "Effacer" : "очистить", key: "ctrl+c", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "p-queue", label: (L ?? "ru") == "en" ? "Queue" : (L ?? "ru") == "es" ? "Cola" : (L ?? "ru") == "zh" ? "队列" : (L ?? "ru") == "hi" ? "कतार" : (L ?? "ru") == "ar" ? "الطابور" : (L ?? "ru") == "pt" ? "Fila" : (L ?? "ru") == "de" ? "Warteschlange" : (L ?? "ru") == "fr" ? "File" : "очередь", key: "ctrl+x", tapKey: "return", leaf: true} }
+          MenuBtn { b: {id: "p-images", label: (L ?? "ru") == "en" ? "Attachments" : (L ?? "ru") == "es" ? "Adjuntos" : (L ?? "ru") == "zh" ? "附件" : (L ?? "ru") == "hi" ? "अटैचमेंट" : (L ?? "ru") == "ar" ? "مرفقات" : (L ?? "ru") == "pt" ? "Anexos" : (L ?? "ru") == "de" ? "Anhänge" : (L ?? "ru") == "fr" ? "Pièces jointes" : "вложения", key: "ctrl+x", tapKey: "i", leaf: true} }
+          MenuBtn { b: {id: "p-stash", label: "stash", palette: "stash", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "p-btw", label: "/btw", text: "/btw ", leaf: true} }
+          MenuBtn { b: {id: "p-shell", label: (L ?? "ru") == "en" ? "Shell !" : (L ?? "ru") == "es" ? "Shell !" : (L ?? "ru") == "zh" ? "Shell !" : (L ?? "ru") == "hi" ? "Shell !" : (L ?? "ru") == "ar" ? "Shell !" : (L ?? "ru") == "pt" ? "Shell !" : (L ?? "ru") == "de" ? "Shell !" : (L ?? "ru") == "fr" ? "Shell !" : "shell !", text: "!", leaf: true} }
+          MenuBtn { b: {id: "p-at", label: (L ?? "ru") == "en" ? "@ file" : (L ?? "ru") == "es" ? "@ archivo" : (L ?? "ru") == "zh" ? "@ 文件" : (L ?? "ru") == "hi" ? "@ फ़ाइल" : (L ?? "ru") == "ar" ? "@ ملف" : (L ?? "ru") == "pt" ? "@ arquivo" : (L ?? "ru") == "de" ? "@ Datei" : (L ?? "ru") == "fr" ? "@ fichier" : "@ файл", text: "@", leaf: true} }
+        }
+      }
+
+      if screen == "settings" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-settings", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Settings" : (L ?? "ru") == "es" ? "Ajustes" : (L ?? "ru") == "zh" ? "设置" : (L ?? "ru") == "hi" ? "सेटिंग्स" : (L ?? "ru") == "ar" ? "الإعدادات" : (L ?? "ru") == "pt" ? "Ajustes" : (L ?? "ru") == "de" ? "Einstellungen" : (L ?? "ru") == "fr" ? "Réglages" : "Настройки"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-settings", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-settings", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "st-theme", label: (L ?? "ru") == "en" ? "Theme" : (L ?? "ru") == "es" ? "Tema" : (L ?? "ru") == "zh" ? "主题" : (L ?? "ru") == "hi" ? "थीम" : (L ?? "ru") == "ar" ? "السمة" : (L ?? "ru") == "pt" ? "Tema" : (L ?? "ru") == "de" ? "Thema" : (L ?? "ru") == "fr" ? "Thème" : "тема", palette: "theme", leaf: true} }
+          MenuBtn { b: {id: "st-settings", label: (L ?? "ru") == "en" ? "Settings" : (L ?? "ru") == "es" ? "Ajustes" : (L ?? "ru") == "zh" ? "设置" : (L ?? "ru") == "hi" ? "सेटिंग्स" : (L ?? "ru") == "ar" ? "الإعدادات" : (L ?? "ru") == "pt" ? "Ajustes" : (L ?? "ru") == "de" ? "Einstellungen" : (L ?? "ru") == "fr" ? "Réglages" : "настройки", palette: "settings", leaf: true} }
+          MenuBtn { b: {id: "st-reload", label: (L ?? "ru") == "en" ? "Reload" : (L ?? "ru") == "es" ? "Recargar" : (L ?? "ru") == "zh" ? "重载" : (L ?? "ru") == "hi" ? "रीलोड" : (L ?? "ru") == "ar" ? "إعادة تحميل" : (L ?? "ru") == "pt" ? "Recarregar" : (L ?? "ru") == "de" ? "Neu laden" : (L ?? "ru") == "fr" ? "Recharger" : "перезагруз.", palette: "reload", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "st-keybinds", label: (L ?? "ru") == "en" ? "Keybinds" : (L ?? "ru") == "es" ? "Teclas" : (L ?? "ru") == "zh" ? "按键" : (L ?? "ru") == "hi" ? "कीबाइंड" : (L ?? "ru") == "ar" ? "المفاتيح" : (L ?? "ru") == "pt" ? "Teclas" : (L ?? "ru") == "de" ? "Tasten" : (L ?? "ru") == "fr" ? "Raccourcis" : "клавиши", palette: "keybind", leaf: true} }
+          MenuBtn { b: {id: "st-status", label: (L ?? "ru") == "en" ? "Status" : (L ?? "ru") == "es" ? "Estado" : (L ?? "ru") == "zh" ? "状态" : (L ?? "ru") == "hi" ? "स्थिति" : (L ?? "ru") == "ar" ? "الحالة" : (L ?? "ru") == "pt" ? "Status" : (L ?? "ru") == "de" ? "Status" : (L ?? "ru") == "fr" ? "Statut" : "статус", key: "ctrl+x", tapKey: "s", leaf: true} }
+          MenuBtn { b: {id: "st-help", label: "help", palette: "help", leaf: true} }
+        }
+      }
+
+      if screen == "vcs" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-vcs", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: "VCS"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-vcs", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-vcs", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "v-diff", label: "diff", palette: "diff", leaf: true} }
+          MenuBtn { b: {id: "v-status", label: "git status", text: "git status\n", leaf: true} }
+          MenuBtn { b: {id: "v-lg", label: "lazygit", text: "lazygit\n", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "v-gdiff", label: "git diff", text: "git diff\n", leaf: true} }
+          MenuBtn { b: {id: "v-add", label: "git add .", text: "git add .", leaf: false} }
+          MenuBtn { b: {id: "v-commit", label: "git commit", text: "git commit -m '", leaf: false} }
+        }
+      }
+
+      if screen == "system" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-system", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "System" : (L ?? "ru") == "es" ? "Sistema" : (L ?? "ru") == "zh" ? "系统" : (L ?? "ru") == "hi" ? "सिस्टम" : (L ?? "ru") == "ar" ? "النظام" : (L ?? "ru") == "pt" ? "Sistema" : (L ?? "ru") == "de" ? "System" : (L ?? "ru") == "fr" ? "Système" : "Система"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-system", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-system", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "sy-cmd", label: (L ?? "ru") == "en" ? "Commands" : (L ?? "ru") == "es" ? "Comandos" : (L ?? "ru") == "zh" ? "命令" : (L ?? "ru") == "hi" ? "कमांड" : (L ?? "ru") == "ar" ? "الأوامر" : (L ?? "ru") == "pt" ? "Comandos" : (L ?? "ru") == "de" ? "Befehle" : (L ?? "ru") == "fr" ? "Commandes" : "команды", key: "ctrl+p", leaf: true} }
+          MenuBtn { b: {id: "sy-status", label: (L ?? "ru") == "en" ? "Status" : (L ?? "ru") == "es" ? "Estado" : (L ?? "ru") == "zh" ? "状态" : (L ?? "ru") == "hi" ? "स्थिति" : (L ?? "ru") == "ar" ? "الحالة" : (L ?? "ru") == "pt" ? "Status" : (L ?? "ru") == "de" ? "Status" : (L ?? "ru") == "fr" ? "Statut" : "статус", key: "ctrl+x", tapKey: "s", leaf: true} }
+          MenuBtn { b: {id: "sy-reload", label: (L ?? "ru") == "en" ? "Reload" : (L ?? "ru") == "es" ? "Recargar" : (L ?? "ru") == "zh" ? "重载" : (L ?? "ru") == "hi" ? "रीलोड" : (L ?? "ru") == "ar" ? "إعادة تحميل" : (L ?? "ru") == "pt" ? "Recarregar" : (L ?? "ru") == "de" ? "Neu laden" : (L ?? "ru") == "fr" ? "Recharger" : "перезагруз.", palette: "reload", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "sy-restart", label: "restart svc", palette: "restart", leaf: true} }
+          MenuBtn { b: {id: "sy-docs", label: "доки", palette: "docs", leaf: true} }
+          MenuBtn { b: {id: "sy-help", label: "help", palette: "help", leaf: true} }
+        }
+      }
+
+      if screen == "integration" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-int", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Integration" : (L ?? "ru") == "es" ? "Integración" : (L ?? "ru") == "zh" ? "集成" : (L ?? "ru") == "hi" ? "इंटीग्रेशन" : (L ?? "ru") == "ar" ? "التكامل" : (L ?? "ru") == "pt" ? "Integração" : (L ?? "ru") == "de" ? "Integration" : (L ?? "ru") == "fr" ? "Intégration" : "Интеграция"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-int", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-int", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "i-mcp", label: "MCP", palette: "mcp", leaf: true} }
+          MenuBtn { b: {id: "i-provider", label: (L ?? "ru") == "en" ? "Provider" : (L ?? "ru") == "es" ? "Proveedor" : (L ?? "ru") == "zh" ? "提供商" : (L ?? "ru") == "hi" ? "प्रदाता" : (L ?? "ru") == "ar" ? "المزود" : (L ?? "ru") == "pt" ? "Provedor" : (L ?? "ru") == "de" ? "Anbieter" : (L ?? "ru") == "fr" ? "Fournisseur" : "провайдер", palette: "provider", leaf: true} }
+          MenuBtn { b: {id: "i-plugins", label: (L ?? "ru") == "en" ? "Plugins" : (L ?? "ru") == "es" ? "Plugins" : (L ?? "ru") == "zh" ? "插件" : (L ?? "ru") == "hi" ? "प्लगइन्स" : (L ?? "ru") == "ar" ? "الإضافات" : (L ?? "ru") == "pt" ? "Plugins" : (L ?? "ru") == "de" ? "Plugins" : (L ?? "ru") == "fr" ? "Plugins" : "плагины", palette: "plugin", leaf: true} }
+        }
+      }
+
+      if screen == "lang" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-lang", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3
+            Box { fill: true; align: center; radius: 8 * corners
+              Text { text: (L ?? "ru") == "en" ? "Language" : (L ?? "ru") == "es" ? "Idioma" : (L ?? "ru") == "zh" ? "语言" : (L ?? "ru") == "hi" ? "भाषा" : (L ?? "ru") == "ar" ? "اللغة" : (L ?? "ru") == "pt" ? "Idioma" : (L ?? "ru") == "de" ? "Sprache" : (L ?? "ru") == "fr" ? "Langue" : "Язык"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground }
+            }
+          }
+          MenuBtnFixed { b: {id: "fwd-lang", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-lang", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          LangPickBtn { id: "lg-ru"; code: "ru"; name: "Русский" }
+          LangPickBtn { id: "lg-en"; code: "en"; name: "English" }
+          LangPickBtn { id: "lg-es"; code: "es"; name: "Español" }
+        }
+        Row { height: 40; gap: 0
+          LangPickBtn { id: "lg-zh"; code: "zh"; name: "中文" }
+          LangPickBtn { id: "lg-hi"; code: "hi"; name: "हिन्दी" }
+          LangPickBtn { id: "lg-ar"; code: "ar"; name: "العربية" }
+        }
+        Row { height: 40; gap: 0
+          LangPickBtn { id: "lg-pt"; code: "pt"; name: "Português" }
+          LangPickBtn { id: "lg-de"; code: "de"; name: "Deutsch" }
+          LangPickBtn { id: "lg-fr"; code: "fr"; name: "Français" }
+        }
+      }
+
+      if screen == "proj" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-proj", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3
+            Box { fill: true; align: center; radius: 8 * corners
+              Text { text: ((L ?? "ru") == "en" ? "Project" : (L ?? "ru") == "es" ? "Proyecto" : (L ?? "ru") == "zh" ? "项目" : (L ?? "ru") == "hi" ? "प्रोजेक्ट" : (L ?? "ru") == "ar" ? "المشروع" : (L ?? "ru") == "pt" ? "Projeto" : (L ?? "ru") == "de" ? "Projekt" : (L ?? "ru") == "fr" ? "Projet" : "Проект") + " - ${currentProject}"; font: mono; fontSize: 12; bold: true; maxLines: 2; align: center; color: foreground }
+            }
+          }
+          MenuBtnFixed { b: {id: "fwd-proj", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-proj", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "pr-new", label: (L ?? "ru") == "en" ? "New" : (L ?? "ru") == "es" ? "Nuevo" : (L ?? "ru") == "zh" ? "新建" : (L ?? "ru") == "hi" ? "नया" : (L ?? "ru") == "ar" ? "جديد" : (L ?? "ru") == "pt" ? "Novo" : (L ?? "ru") == "de" ? "Neu" : (L ?? "ru") == "fr" ? "Nouveau" : "новый", text: "newproj ", leaf: false} }
+          MenuBtn { b: {id: "pr-current", label: (L ?? "ru") == "en" ? "Current" : (L ?? "ru") == "es" ? "Actual" : (L ?? "ru") == "zh" ? "当前" : (L ?? "ru") == "hi" ? "वर्तमान" : (L ?? "ru") == "ar" ? "الحالي" : (L ?? "ru") == "pt" ? "Atual" : (L ?? "ru") == "de" ? "Aktuell" : (L ?? "ru") == "fr" ? "Actuel" : "текущий", go: "proj_pick"} }
+          MenuBtn { b: {id: "pr-rename", label: (L ?? "ru") == "en" ? "Rename" : (L ?? "ru") == "es" ? "Renombrar" : (L ?? "ru") == "zh" ? "重命名" : (L ?? "ru") == "hi" ? "नाम बदलें" : (L ?? "ru") == "ar" ? "إعادة تسمية" : (L ?? "ru") == "pt" ? "Renomear" : (L ?? "ru") == "de" ? "Umbenennen" : (L ?? "ru") == "fr" ? "Renommer" : "переимен.", text: "project-backup rename ", leaf: false} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "pr-delete", label: (L ?? "ru") == "en" ? "Delete" : (L ?? "ru") == "es" ? "Eliminar" : (L ?? "ru") == "zh" ? "删除" : (L ?? "ru") == "hi" ? "हटाएं" : (L ?? "ru") == "ar" ? "حذف" : (L ?? "ru") == "pt" ? "Excluir" : (L ?? "ru") == "de" ? "Löschen" : (L ?? "ru") == "fr" ? "Supprimer" : "удалить", go: "proj_delete"} }
+          MenuBtn { b: {id: "pr-save", label: (L ?? "ru") == "en" ? "Save" : (L ?? "ru") == "es" ? "Guardar" : (L ?? "ru") == "zh" ? "保存" : (L ?? "ru") == "hi" ? "सहेजें" : (L ?? "ru") == "ar" ? "حفظ" : (L ?? "ru") == "pt" ? "Salvar" : (L ?? "ru") == "de" ? "Speichern" : (L ?? "ru") == "fr" ? "Sauver" : "сохранить", runCmd: "project-backup save && date +%s > ~/.config/omalauncher/backup-flash.ts", leaf: true} }
+          MenuBtn { b: {id: "pr-restore", label: (L ?? "ru") == "en" ? "Load" : (L ?? "ru") == "es" ? "Cargar" : (L ?? "ru") == "zh" ? "加载" : (L ?? "ru") == "hi" ? "लोड" : (L ?? "ru") == "ar" ? "تحميل" : (L ?? "ru") == "pt" ? "Carregar" : (L ?? "ru") == "de" ? "Laden" : (L ?? "ru") == "fr" ? "Charger" : "загрузить", runCmd: "project-backup restore && date +%s > ~/.config/omalauncher/restore-flash.ts", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "pr-list", label: "proj", text: "proj\n", leaf: true} }
+          MenuBtn { b: {id: "pr-home", label: "home", text: "cd /root/projects\n", leaf: true} }
+          MenuBtn { b: {id: "pr-inbox", label: "inbox", text: "cd /root/projects/_inbox\n", leaf: true} }
+        }
+      }
+
+      if screen == "proj_pick" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-pick", label: "<=", width: 48, go: "back", parent: "proj"} }
+          Box { weight: 1; fill: height; padding: 3
+            Box { fill: true; align: center; radius: 8 * corners
+              Text { text: (L ?? "ru") == "en" ? "Current project" : (L ?? "ru") == "es" ? "Proyecto actual" : (L ?? "ru") == "zh" ? "当前项目" : (L ?? "ru") == "hi" ? "वर्तमान प्रोजेक्ट" : (L ?? "ru") == "ar" ? "المشروع الحالي" : (L ?? "ru") == "pt" ? "Projeto atual" : (L ?? "ru") == "de" ? "Aktuelles Projekt" : (L ?? "ru") == "fr" ? "Projet actuel" : "Текущий проект"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground }
+            }
+          }
+          MenuBtnFixed { b: {id: "fwd-pick", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-pick", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          ProjPickBtn { id: "pp1"; name: proj1 ?? "" }
+          ProjPickBtn { id: "pp2"; name: proj2 ?? "" }
+          ProjPickBtn { id: "pp3"; name: proj3 ?? "" }
+        }
+        Row { height: 40; gap: 0
+          ProjPickBtn { id: "pp4"; name: proj4 ?? "" }
+          ProjPickBtn { id: "pp5"; name: proj5 ?? "" }
+          ProjPickBtn { id: "pp6"; name: proj6 ?? "" }
+        }
+        Row { height: 40; gap: 0
+          ProjPickBtn { id: "pp7"; name: proj7 ?? "" }
+          ProjPickBtn { id: "pp8"; name: proj8 ?? "" }
+          ProjPickBtn { id: "pp9"; name: proj9 ?? "" }
+        }
+      }
+
+      if screen == "proj_delete" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-del", label: "<=", width: 48, go: "back", parent: "proj"} }
+          Box { weight: 1; fill: height; padding: 3
+            Box { fill: true; align: center; radius: 8 * corners
+              Text { text: ((L ?? "ru") == "en" ? "Delete" : (L ?? "ru") == "es" ? "Eliminar" : (L ?? "ru") == "zh" ? "删除" : (L ?? "ru") == "hi" ? "हटाएं" : (L ?? "ru") == "ar" ? "حذف" : (L ?? "ru") == "pt" ? "Excluir" : (L ?? "ru") == "de" ? "Löschen" : (L ?? "ru") == "fr" ? "Supprimer" : "Удалить") + ": ${currentProject}"; font: mono; fontSize: 12; bold: true; maxLines: 2; align: center; color: foreground }
+            }
+          }
+          MenuBtnFixed { b: {id: "fwd-del", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-del", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "pd-archive", label: (L ?? "ru") == "en" ? "To archive" : (L ?? "ru") == "es" ? "Al archivo" : (L ?? "ru") == "zh" ? "归档" : (L ?? "ru") == "hi" ? "आर्काइव में" : (L ?? "ru") == "ar" ? "إلى الأرشيف" : (L ?? "ru") == "pt" ? "Para arquivo" : (L ?? "ru") == "de" ? "Ins Archiv" : (L ?? "ru") == "fr" ? "Archiver" : "в архив", runCmd: "project-backup archive", leaf: true} }
+          MenuBtn { b: {id: "pd-delete", label: (L ?? "ru") == "en" ? "Delete forever" : (L ?? "ru") == "es" ? "Borrar del todo" : (L ?? "ru") == "zh" ? "彻底删除" : (L ?? "ru") == "hi" ? "पूरी तरह हटाएं" : (L ?? "ru") == "ar" ? "حذف نهائي" : (L ?? "ru") == "pt" ? "Excluir de vez" : (L ?? "ru") == "de" ? "Endgültig löschen" : (L ?? "ru") == "fr" ? "Supprimer tout" : "удалить совсем", runCmd: "project-backup delete", leaf: true} }
+          MenuBtn { b: {id: "pd-cancel", label: (L ?? "ru") == "en" ? "Undo" : (L ?? "ru") == "es" ? "Deshacer" : (L ?? "ru") == "zh" ? "撤销" : (L ?? "ru") == "hi" ? "पूर्ववत" : (L ?? "ru") == "ar" ? "تراجع" : (L ?? "ru") == "pt" ? "Desfazer" : (L ?? "ru") == "de" ? "Rückgängig" : (L ?? "ru") == "fr" ? "Annuler" : "отмена", go: "proj"} }
+        }
+        Row { height: 40; gap: 0
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "select = confirm" : (L ?? "ru") == "es" ? "selección = confirmar" : (L ?? "ru") == "zh" ? "选择 = 确认" : (L ?? "ru") == "hi" ? "चुनना = पुष्टि" : (L ?? "ru") == "ar" ? "الاختيار = تأكيد" : (L ?? "ru") == "pt" ? "selecionar = confirmar" : (L ?? "ru") == "de" ? "Auswahl = Bestätigung" : (L ?? "ru") == "fr" ? "choix = confirmer" : "выбор = подтверждение"; font: mono; fontSize: 12; maxLines: 1; align: center; color: border } } }
+        }
+        Row { height: 40; gap: 0
+          Box { weight: 1; fill: height; padding: 3 }
+        }
+      }
+    }
+  }
+}

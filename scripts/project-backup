@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CFG="$HOME/.config/omalauncher/current-project.txt"
+BASE="$HOME/projects"
+BACKUPS="$BASE/_backups"
+
+cmd="${1:-}"
+arg1="${2:-}"
+arg2="${3:-}"
+
+current() {
+  if [ -f "$CFG" ]; then
+    tr -d '\n' < "$CFG"
+  fi
+}
+
+valid_name() {
+  local n="$1"
+  [[ -n "$n" ]] && [[ "$n" != */* ]] && [[ "$n" != .* ]] && [[ "$n" != _* ]] && [[ "$n" != *" "* || true ]]
+}
+
+require_safe_name() {
+  local n="$1"
+  if [ -z "$n" ] || [[ "$n" == */* ]] || [[ "$n" == *..* ]] || [[ "$n" == "." ]] || [[ "$n" == "-"* ]] || [[ "$n" == *" "* ]]; then
+    echo "bad project name: $n" >&2
+    exit 1
+  fi
+}
+
+set_project() {
+  local p="$1"
+  if [ -z "$p" ]; then
+    echo "usage: project-backup set <project>" >&2
+    exit 1
+  fi
+  require_safe_name "$p"
+  if [ ! -d "$BASE/$p" ]; then
+    echo "no such project: $BASE/$p" >&2
+    exit 1
+  fi
+  mkdir -p "$(dirname "$CFG")"
+  printf '%s' "$p" > "$CFG"
+  echo "current project: $p"
+}
+
+need_project() {
+  local p
+  p="$(current)"
+  if [ -z "$p" ]; then
+    echo "current project not set. use: project-backup set <name>" >&2
+    exit 1
+  fi
+  if [ ! -d "$BASE/$p" ]; then
+    echo "project dir missing: $BASE/$p" >&2
+    exit 1
+  fi
+  printf '%s' "$p"
+}
+
+do_save() {
+  local p ts dest
+  p="$(need_project)"
+  ts="$(date +%Y%m%d-%H%M%S)"
+  dest="$BACKUPS/$p/$ts"
+  mkdir -p "$dest"
+  cp -a "$BASE/$p/." "$dest/"
+  ln -sfn "$dest" "$BACKUPS/$p/latest"
+  printf '%s' "$ts" > "$BACKUPS/$p/latest.txt"
+  echo "saved: $p -> $dest"
+}
+
+do_restore() {
+  local p ts latest pre
+  p="$(need_project)"
+  latest="$BACKUPS/$p/latest"
+  if [ ! -e "$latest" ]; then
+    echo "no backup for $p" >&2
+    exit 1
+  fi
+  ts="$(date +%Y%m%d-%H%M%S)"
+  pre="$BACKUPS/$p/pre-restore-$ts"
+  mkdir -p "$pre"
+  cp -a "$BASE/$p/." "$pre/"
+  rm -rf "$BASE/$p"
+  mkdir -p "$BASE/$p"
+  cp -a "$latest/." "$BASE/$p/"
+  echo "restored: $p <- $latest (pre-restore: $pre)"
+}
+
+list_names() {
+  # project dirs, excluding _* internal dirs, newest first
+  find "$BASE" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' 2>/dev/null \
+    | sort -rn | awk '{print $2}' | grep -v '^_' || true
+}
+
+list_name_n() {
+  local n="$1"
+  [ -n "$n" ] || { printf ''; exit 0; }
+  list_names | sed -n "${n}p" | tr -d '\n'
+}
+
+do_rename() {
+  local old new
+  old="$(need_project)"
+  new="$arg1"
+  if [ -z "$new" ]; then
+    echo "usage: project-backup rename <new-name>" >&2
+    exit 1
+  fi
+  require_safe_name "$new"
+  if [ -e "$BASE/$new" ]; then
+    echo "already exists: $BASE/$new" >&2
+    exit 1
+  fi
+  mv "$BASE/$old" "$BASE/$new"
+  if [ -d "$BACKUPS/$old" ] && [ ! -e "$BACKUPS/$new" ]; then
+    mv "$BACKUPS/$old" "$BACKUPS/$new"
+  fi
+  printf '%s' "$new" > "$CFG"
+  echo "renamed: $old -> $new"
+}
+
+do_archive() {
+  local p ts dest
+  p="$(need_project)"
+  ts="$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$BASE/_archive"
+  dest="$BASE/_archive/${p}-${ts}"
+  mv "$BASE/$p" "$dest"
+  rm -f "$CFG"
+  echo "archived: $p -> $dest"
+}
+
+do_delete() {
+  local p
+  p="$(need_project)"
+  rm -rf "$BASE/$p"
+  rm -f "$CFG"
+  echo "deleted: $p"
+}
+
+case "$cmd" in
+  set) set_project "$arg1" ;;
+  save) do_save ;;
+  restore) do_restore ;;
+  current) current; echo ;;
+  list) list_names ;;
+  list-name) list_name_n "$arg1" ;;
+  rename) do_rename ;;
+  archive) do_archive ;;
+  delete) do_delete ;;
+  *)
+    echo "usage: project-backup {set <name>|save|restore|current|list|list-name <n>|rename <new>|archive|delete}" >&2
+    exit 1
+    ;;
+esac

@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ep_file="${ADB_ENDPOINT_FILE:-$HOME/.config/omalauncher/adb-endpoint.txt}"
+cmd="${1:-toggle}"
+case "$cmd" in
+  -h|--help)
+    echo "usage: adb-toggle [toggle|connect|disconnect|status|discover] [endpoint]"
+    exit 0 ;;
+  toggle|connect|disconnect|status|discover) ep="${2:-}" ;;
+  *) ep="$cmd"; cmd="toggle" ;;
+esac
+
+read_saved() {
+  [[ -f "$ep_file" ]] && tr -d '\r\n' < "$ep_file" || true
+}
+save_ep() {
+  mkdir -p "$(dirname "$ep_file")"
+  printf '%s\n' "$1" > "$ep_file"
+}
+
+ep_connected() {
+  local e="$1"
+  [[ -n "$e" ]] && timeout 3 adb devices 2>/dev/null | grep -q "^${e}[[:space:]]*device$"
+}
+connected_endpoint() {
+  timeout 3 adb devices 2>/dev/null | awk 'NR>1 && $2=="device" && $1!="" {print $1; exit}'
+}
+
+discover_mdns() {
+  timeout 3 adb mdns services 2>/dev/null | awk -F'\t' '$2=="_adb-tls-connect._tcp" {print $3; exit}' || true
+}
+
+notify_fail() {
+  local reason="$1"
+  omalauncher notify "ADB не подключился" "$reason" >/dev/null 2>&1 || true
+}
+
+if [[ -z "$ep" ]]; then
+  ep="$(read_saved)"
+fi
+
+case "$cmd" in
+  discover)
+    found="$(discover_mdns)"
+    if [[ -n "$found" ]]; then
+      printf '%s\n' "$found"
+    else
+      echo "mdns: сервис _adb-tls-connect._tcp не найден" >&2
+      exit 1
+    fi
+    ;;
+
+  status)
+    if [[ -n "$ep" ]] && ep_connected "$ep"; then
+      echo "connected $ep"
+      exit 0
+    fi
+    cur="$(connected_endpoint)"
+    if [[ -n "$cur" ]]; then
+      save_ep "$cur"
+      echo "connected $cur"
+      exit 0
+    fi
+    # not connected; refresh saved endpoint from mdns if available (helps next connect)
+    found="$(discover_mdns)"
+    if [[ -n "$found" ]]; then
+      save_ep "$found"
+      echo "disconnected $found"
+    elif [[ -n "$ep" ]]; then
+      echo "disconnected $ep"
+    else
+      echo "disconnected"
+    fi
+    ;;
+
+  disconnect)
+    if [[ -n "$ep" ]]; then
+      timeout 3 adb disconnect "$ep" >/dev/null 2>&1 || true
+    fi
+    # also drop other tcpip connections so toggle state is clean
+    timeout 3 adb disconnect >/dev/null 2>&1 || true
+    echo "disconnected ${ep:-all}"
+    ;;
+
+  connect)
+    if [[ -n "$ep" ]] && ep_connected "$ep"; then
+      echo "connected $ep"
+      exit 0
+    fi
+    # 1) try saved/provided endpoint
+    if [[ -n "$ep" ]]; then
+      out="$(timeout 5 adb connect "$ep" 2>&1 || true)"
+      if echo "$out" | grep -qE 'connected to|already connected'; then
+        save_ep "$ep"
+        echo "connected $ep"
+        exit 0
+      fi
+    fi
+    # 2) auto-discover via mDNS
+    found="$(discover_mdns)"
+    if [[ -n "$found" ]]; then
+      out2="$(timeout 5 adb connect "$found" 2>&1 || true)"
+      if echo "$out2" | grep -qE 'connected to|already connected'; then
+        save_ep "$found"
+        echo "connected $found"
+        exit 0
+      fi
+      # discovered but connect failed
+      notify_fail "Найден $found, но подключение не удалось. Проверь: на телефоне включена «Беспроводная отладка»; при запросе подтверди доверие. Если просит пару — заново выполни сопряжение (adb pair)."
+      echo "failed ${found}" >&2
+      exit 1
+    fi
+    # 3) nothing worked
+    notify_fail "Не найден ADB-адрес. Проверь: «Беспроводная отладка» включена, телефон и устройство в одной сети. Если порт сменился — открой «Беспроводная отладка» и укажи новый IP:порт (adb-toggle connect IP:PORT). Если нужно заново — сделай pairing."
+    echo "failed ${ep:-no endpoint}" >&2
+    exit 1
+    ;;
+
+  toggle)
+    # toggle based on real state
+    if [[ -n "$ep" ]] && ep_connected "$ep"; then
+      timeout 3 adb disconnect "$ep" >/dev/null 2>&1 || true
+      timeout 3 adb disconnect >/dev/null 2>&1 || true
+      echo "disconnected $ep"
+      exit 0
+    fi
+    cur="$(connected_endpoint)"
+    if [[ -n "$cur" ]]; then
+      timeout 3 adb disconnect "$cur" >/dev/null 2>&1 || true
+      timeout 3 adb disconnect >/dev/null 2>&1 || true
+      echo "disconnected $cur"
+      exit 0
+    fi
+    # not connected -> connect (with mDNS fallback)
+    "$0" connect ${ep:+"$ep"}
+    ;;
+esac

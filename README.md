@@ -1,0 +1,56 @@
+# O Keybar (OpenCode keybar)
+
+Custom OpenCode keybar for [omalauncher](https://github.com/SimonSchubert/omalauncher) (OWL). 9-language UI, quick menu, project/ADB helpers.
+
+Готовый продукт: кастомный keybar для omalauncher под OpenCode.
+
+## Что внутри
+
+- `keybar.owl` — сам keybar (OWL, тип `keybar`).
+- `scripts/` — вспомогательные скрипты (ADB toggle, переключатель режима агента, backup/restore проектов).
+- `docs/help-*.md` — справка на 9 языках (ru/en/es/zh/hi/ar/pt/de/fr).
+
+## Возможности
+
+- Верхние ряды: навигация (стрелки/home/end/pgup/pgdn), `ctr/alt` (latch), `!` shell, фото, backup/restore снимка текущего проекта.
+- Нижний ряд: `ADB` (wireless ADB toggle), текущий проект, агент (plan/build), чаты, отправка.
+- Меню `☰`: Частые + категории (Сессия/Агент/Запрос/Настройки/VCS/Система/Интеграция/Проекты). В основном повторяет команды `ctrl+p`, плюс доработки (Проекты, Язык, снимки проекта).
+- `Справка | Язык` в меню: язык интерфейса (9 языков) + локальная справка на выбранном языке.
+- Язык и текущий проект сохраняются в `~/.config/omalauncher/`.
+
+## Установка
+
+1. Скопировать keybar:
+   ```bash
+   cp keybar.owl ~/.config/omalauncher/widgets/keybar.owl
+   ```
+2. Скопировать скрипты в PATH (пример):
+   ```bash
+   install -m 755 scripts/adb-toggle /usr/local/bin/adb-toggle
+   install -m 755 scripts/project-backup /usr/local/bin/project-backup
+   install -m 755 scripts/toggle-agent-mode.sh /usr/local/bin/toggle-agent-mode
+   ```
+3. Скопировать справку:
+   ```bash
+   mkdir -p ~/.config/omalauncher/o-keybar/docs
+   cp docs/help-*.md ~/.config/omalauncher/o-keybar/docs/
+   ```
+4. Проверить:
+   ```bash
+   owl-check ~/.config/omalauncher/widgets/keybar.owl
+   ```
+
+## Зависимости / примечания
+
+- Нужен omalauncher с поддержкой OWL keybar (owl 23+).
+- `omarchy-edit` — для открытия справки (есть в omalauncher).
+- ADB-кнопка требует настроенную **Wi-Fi отладку** на телефоне и рабочий `adb`.
+- Меню «Проекты» рассчитано на структуру `~/projects` и скрипт `project-backup` (можно не использовать).
+- `run()` из keybar выполняется best-effort (ограничение окружения).
+- Личный рабочий keybar можно оставить отдельно; этот пакет — переносимая версия.
+
+## Файлы состояния
+
+- `~/.config/omalauncher/keybar-lang.txt` — язык UI
+- `~/.config/omalauncher/current-project.txt` — текущий проект
+- `~/.config/omalauncher/agent-mode.txt` — режим агента (локальный индикатор)
