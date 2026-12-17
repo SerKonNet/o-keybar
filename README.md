@@ -44,8 +44,13 @@ Custom OpenCode keybar for [omalauncher](https://github.com/SimonSchubert/omalau
 
 - Нужен omalauncher с поддержкой OWL keybar (owl 23+).
 - `omarchy-edit` — для открытия справки (есть в omalauncher).
+- **Без скриптов из `scripts/` часть кнопок не будет работать:**
+  - `adb-toggle` — кнопка `ADB` (wireless ADB on/off).
+  - `project-backup` — backup/restore и меню «Проекты» (сохранить/загрузить/текущий/переименовать/архив/удалить).
+  - `toggle-agent-mode` — переключение режима агента (plan/build).
+  Остальное работает без них (навигация, меню, команды OpenCode, язык, справка).
 - ADB-кнопка требует настроенную **Wi-Fi отладку** на телефоне и рабочий `adb`.
-- Меню «Проекты» рассчитано на структуру `~/projects` и скрипт `project-backup` (можно не использовать).
+- Меню «Проекты» рассчитано на структуру `~/projects` и маркер текущего проекта (`~/.config/omalauncher/current-project.txt`).
 - `run()` из keybar выполняется best-effort (ограничение окружения).
 - Личный рабочий keybar можно оставить отдельно; этот пакет — переносимая версия.
 
