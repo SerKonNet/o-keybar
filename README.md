@@ -22,15 +22,23 @@ Custom OpenCode keybar for [omalauncher](https://github.com/SimonSchubert/omalau
 
 | Root bar | Frequent | Main menu |
 |---|---|---|
-| ![Root bar](screenshots/01-rootbar-en.png) | ![Frequent](screenshots/02-menu-frequent-en.png) | ![Main menu](screenshots/03-menu-main-p1-en.png) |
+| ![Root bar](screenshots/01-rootbar.png) | ![Frequent](screenshots/02-frequent.png) | ![Main menu](screenshots/03-main-menu.png) |
 
-| Session (1/2) | Session (2/2) | Agent |
+| Session 1 | Session 2 | Session 3 |
 |---|---|---|
-| ![Session 1](screenshots/04-menu-session-p1-en.png) | ![Session 2](screenshots/05-menu-session-p2-en.png) | ![Agent](screenshots/06-menu-agent-en.png) |
+| ![Session 1](screenshots/04-session-1.png) | ![Session 2](screenshots/05-session-2.png) | ![Session 3](screenshots/06-session-3.png) |
 
-| Projects | Settings |
+| Agent | Prompt | Settings |
+|---|---|---|
+| ![Agent](screenshots/07-agent.png) | ![Prompt](screenshots/08-prompt.png) | ![Settings](screenshots/09-settings.png) |
+
+| System 1 | System 2 | Integration |
+|---|---|---|
+| ![System 1](screenshots/10-system-1.png) | ![System 2](screenshots/11-system-2.png) | ![Integration](screenshots/12-integration.png) |
+
+| VCS | Projects |
 |---|---|
-| ![Projects](screenshots/07-menu-projects-en.png) | ![Settings](screenshots/08-menu-settings-en.png) |
+| ![VCS](screenshots/13-vcs.png) | ![Projects](screenshots/14-projects.png) |
 
 ## Установка
 

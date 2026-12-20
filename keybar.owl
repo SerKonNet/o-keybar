@@ -212,7 +212,7 @@ keybar "terminal key bar" {
         if b.icon != null {
           Image { src: b.icon; size: 20; tint: down == b.id ? background : foreground; label: b.label }
         } else {
-          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 14; maxLines: b.maxLines ?? 1; align: center; color: down == b.id ? background : foreground }
+          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 11; maxLines: b.maxLines ?? 2; align: center; color: down == b.id ? background : foreground }
         }
       }
     }
@@ -272,7 +272,7 @@ keybar "terminal key bar" {
         if b.icon != null {
           Image { src: b.icon; size: 20; tint: down == b.id ? background : foreground; label: b.label }
         } else {
-          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 14; maxLines: b.maxLines ?? 1; align: center; color: down == b.id ? background : foreground }
+          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 11; maxLines: b.maxLines ?? 2; align: center; color: down == b.id ? background : foreground }
         }
       }
     }
@@ -574,19 +574,19 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "esc-session", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "s-new", label: (L ?? "ru") == "en" ? "New" : (L ?? "ru") == "es" ? "Nuevo" : (L ?? "ru") == "zh" ? "新建" : (L ?? "ru") == "hi" ? "नया" : (L ?? "ru") == "ar" ? "جديد" : (L ?? "ru") == "pt" ? "Novo" : (L ?? "ru") == "de" ? "Neu" : (L ?? "ru") == "fr" ? "Nouveau" : "новый", key: "ctrl+x", tapKey: "n", leaf: true} }
-          MenuBtn { b: {id: "s-list", label: (L ?? "ru") == "en" ? "Sessions" : (L ?? "ru") == "es" ? "Sesiones" : (L ?? "ru") == "zh" ? "会话列表" : (L ?? "ru") == "hi" ? "सत्र" : (L ?? "ru") == "ar" ? "الجلسات" : (L ?? "ru") == "pt" ? "Sessões" : (L ?? "ru") == "de" ? "Sitzungen" : (L ?? "ru") == "fr" ? "Sessions" : "сессии", key: "ctrl+x", tapKey: "l", leaf: true} }
-          MenuBtn { b: {id: "s-recent", label: (L ?? "ru") == "en" ? "Recent" : (L ?? "ru") == "es" ? "Recientes" : (L ?? "ru") == "zh" ? "最近" : (L ?? "ru") == "hi" ? "हाल के" : (L ?? "ru") == "ar" ? "الأخيرة" : (L ?? "ru") == "pt" ? "Recentes" : (L ?? "ru") == "de" ? "Zuletzt" : (L ?? "ru") == "fr" ? "Récents" : "недавние", key: "ctrl+o", leaf: true} }
+          MenuBtn { b: {id: "s-switch", label: (L ?? "ru") == "en" ? "Switch session" : (L ?? "ru") == "es" ? "Cambiar sesión" : (L ?? "ru") == "zh" ? "切换会话" : (L ?? "ru") == "hi" ? "सत्र बदलें" : (L ?? "ru") == "ar" ? "تبديل الجلسة" : (L ?? "ru") == "pt" ? "Trocar sessão" : (L ?? "ru") == "de" ? "Sitzung wechseln" : (L ?? "ru") == "fr" ? "Changer de session" : "Переключить сессию", key: "ctrl+x", tapKey: "l", leaf: true} }
+          MenuBtn { b: {id: "s-new", label: (L ?? "ru") == "en" ? "New session" : (L ?? "ru") == "es" ? "Nueva sesión" : (L ?? "ru") == "zh" ? "新建会话" : (L ?? "ru") == "hi" ? "नया सत्र" : (L ?? "ru") == "ar" ? "جلسة جديدة" : (L ?? "ru") == "pt" ? "Nova sessão" : (L ?? "ru") == "de" ? "Neue Sitzung" : (L ?? "ru") == "fr" ? "Nouvelle session" : "Новая сессия", key: "ctrl+x", tapKey: "n", leaf: true} }
+          MenuBtn { b: {id: "s-clear", label: (L ?? "ru") == "en" ? "Clear session" : (L ?? "ru") == "es" ? "Limpiar sesión" : (L ?? "ru") == "zh" ? "清除会话" : (L ?? "ru") == "hi" ? "सत्र साफ़ करें" : (L ?? "ru") == "ar" ? "مسح الجلسة" : (L ?? "ru") == "pt" ? "Limpar sessão" : (L ?? "ru") == "de" ? "Sitzung leeren" : (L ?? "ru") == "fr" ? "Effacer la session" : "Очистить сессию", palette: "Clear session", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "s-undo", label: (L ?? "ru") == "en" ? "Undo" : (L ?? "ru") == "es" ? "Deshacer" : (L ?? "ru") == "zh" ? "撤销" : (L ?? "ru") == "hi" ? "पूर्ववत" : (L ?? "ru") == "ar" ? "تراجع" : (L ?? "ru") == "pt" ? "Desfazer" : (L ?? "ru") == "de" ? "Rückgängig" : (L ?? "ru") == "fr" ? "Annuler" : "отмена", key: "ctrl+x", tapKey: "u", leaf: true} }
-          MenuBtn { b: {id: "s-redo", label: (L ?? "ru") == "en" ? "Redo" : (L ?? "ru") == "es" ? "Rehacer" : (L ?? "ru") == "zh" ? "重做" : (L ?? "ru") == "hi" ? "फिर करें" : (L ?? "ru") == "ar" ? "إعادة" : (L ?? "ru") == "pt" ? "Refazer" : (L ?? "ru") == "de" ? "Wiederholen" : (L ?? "ru") == "fr" ? "Rétablir" : "повтор", key: "ctrl+x", tapKey: "r", leaf: true} }
-          MenuBtn { b: {id: "s-compact", label: (L ?? "ru") == "en" ? "Compact" : (L ?? "ru") == "es" ? "Compactar" : (L ?? "ru") == "zh" ? "压缩" : (L ?? "ru") == "hi" ? "संक्षिप्त" : (L ?? "ru") == "ar" ? "ضغط" : (L ?? "ru") == "pt" ? "Compactar" : (L ?? "ru") == "de" ? "Kompakt" : (L ?? "ru") == "fr" ? "Compacter" : "сжать диалог", key: "ctrl+x", tapKey: "c", leaf: true} }
+          MenuBtn { b: {id: "s-open", label: (L ?? "ru") == "en" ? "Open session/project" : (L ?? "ru") == "es" ? "Abrir sesión/proyecto" : (L ?? "ru") == "zh" ? "打开会话/项目" : (L ?? "ru") == "hi" ? "सत्र/प्रोजेक्ट खोलें" : (L ?? "ru") == "ar" ? "فتح جلسة/مشروع" : (L ?? "ru") == "pt" ? "Abrir sessão/projeto" : (L ?? "ru") == "de" ? "Sitzung/Projekt öffnen" : (L ?? "ru") == "fr" ? "Ouvrir session/projet" : "Открыть сессию/проект", key: "ctrl+o", leaf: true} }
+          MenuBtn { b: {id: "s-close", label: (L ?? "ru") == "en" ? "Close tab" : (L ?? "ru") == "es" ? "Cerrar pestaña" : (L ?? "ru") == "zh" ? "关闭标签" : (L ?? "ru") == "hi" ? "टैब बंद करें" : (L ?? "ru") == "ar" ? "إغلاق التبويب" : (L ?? "ru") == "pt" ? "Fechar aba" : (L ?? "ru") == "de" ? "Tab schließen" : (L ?? "ru") == "fr" ? "Fermer l'onglet" : "Закрыть вкладку", key: "ctrl+x", tapKey: "w", leaf: true} }
+          MenuBtn { b: {id: "s-reopen", label: (L ?? "ru") == "en" ? "Reopen tab" : (L ?? "ru") == "es" ? "Reabrir pestaña" : (L ?? "ru") == "zh" ? "重新打开标签" : (L ?? "ru") == "hi" ? "टैब फिर खोलें" : (L ?? "ru") == "ar" ? "إعادة فتح التبويب" : (L ?? "ru") == "pt" ? "Reabrir aba" : (L ?? "ru") == "de" ? "Tab erneut öffnen" : (L ?? "ru") == "fr" ? "Rouvrir l'onglet" : "Открыть закр. вкладку", key: "ctrl+shift+t", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "s-rename", label: (L ?? "ru") == "en" ? "Rename" : (L ?? "ru") == "es" ? "Renombrar" : (L ?? "ru") == "zh" ? "重命名" : (L ?? "ru") == "hi" ? "नाम बदलें" : (L ?? "ru") == "ar" ? "إعادة تسمية" : (L ?? "ru") == "pt" ? "Renomear" : (L ?? "ru") == "de" ? "Umbenennen" : (L ?? "ru") == "fr" ? "Renommer" : "переимен.", key: "ctrl+r", leaf: true} }
-          MenuBtn { b: {id: "s-export", label: (L ?? "ru") == "en" ? "Export" : (L ?? "ru") == "es" ? "Exportar" : (L ?? "ru") == "zh" ? "导出" : (L ?? "ru") == "hi" ? "निर्यात" : (L ?? "ru") == "ar" ? "تصدير" : (L ?? "ru") == "pt" ? "Exportar" : (L ?? "ru") == "de" ? "Export" : (L ?? "ru") == "fr" ? "Exporter" : "экспорт", key: "ctrl+x", tapKey: "x", leaf: true} }
-          MenuBtn { b: {id: "s-timeline", label: (L ?? "ru") == "en" ? "Timeline" : (L ?? "ru") == "es" ? "Cronología" : (L ?? "ru") == "zh" ? "时间线" : (L ?? "ru") == "hi" ? "टाइमलाइन" : (L ?? "ru") == "ar" ? "الجدول" : (L ?? "ru") == "pt" ? "Linha do tempo" : (L ?? "ru") == "de" ? "Zeitachse" : (L ?? "ru") == "fr" ? "Chronologie" : "таймлайн", key: "ctrl+x", tapKey: "g", leaf: true} }
+          MenuBtn { b: {id: "s-editor", label: (L ?? "ru") == "en" ? "Open editor" : (L ?? "ru") == "es" ? "Abrir editor" : (L ?? "ru") == "zh" ? "打开编辑器" : (L ?? "ru") == "hi" ? "एडिटर खोलें" : (L ?? "ru") == "ar" ? "فتح المحرر" : (L ?? "ru") == "pt" ? "Abrir editor" : (L ?? "ru") == "de" ? "Editor öffnen" : (L ?? "ru") == "fr" ? "Ouvrir l'éditeur" : "Открыть редактор", key: "ctrl+x", tapKey: "e", leaf: true} }
+          MenuBtn { b: {id: "s-workspaces", label: (L ?? "ru") == "en" ? "Workspaces" : (L ?? "ru") == "es" ? "Espacios de trabajo" : (L ?? "ru") == "zh" ? "工作区" : (L ?? "ru") == "hi" ? "वर्कस्पेस" : (L ?? "ru") == "ar" ? "مساحات العمل" : (L ?? "ru") == "pt" ? "Workspaces" : (L ?? "ru") == "de" ? "Arbeitsbereiche" : (L ?? "ru") == "fr" ? "Espaces de travail" : "Рабочие пространства", palette: "Manage workspaces", leaf: true} }
+          MenuBtn { b: {id: "s-rename", label: (L ?? "ru") == "en" ? "Rename session" : (L ?? "ru") == "es" ? "Renombrar sesión" : (L ?? "ru") == "zh" ? "重命名会话" : (L ?? "ru") == "hi" ? "सत्र का नाम बदलें" : (L ?? "ru") == "ar" ? "إعادة تسمية الجلسة" : (L ?? "ru") == "pt" ? "Renomear sessão" : (L ?? "ru") == "de" ? "Sitzung umbenennen" : (L ?? "ru") == "fr" ? "Renommer la session" : "Переименовать сессию", key: "ctrl+r", leaf: true} }
         }
       }
 
@@ -594,18 +594,47 @@ keybar "terminal key bar" {
         Row { height: 40; gap: 0
           MenuBtnFixed { b: {id: "back-session2", label: "<=", width: 48, go: "back", parent: "main"} }
           Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Session 2" : (L ?? "ru") == "es" ? "Sesión 2" : (L ?? "ru") == "zh" ? "会话 2" : (L ?? "ru") == "hi" ? "सत्र 2" : (L ?? "ru") == "ar" ? "الجلسة 2" : (L ?? "ru") == "pt" ? "Sessão 2" : (L ?? "ru") == "de" ? "Sitzung 2" : (L ?? "ru") == "fr" ? "Session 2" : "Сессия 2"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
-          MenuBtnFixed { b: {id: "fwd-session2", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "fwd-session2", label: "=>", width: 48, go: "next"} }
           MenuBtnFixed { b: {id: "esc-session2", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "s-find", label: (L ?? "ru") == "en" ? "Search" : (L ?? "ru") == "es" ? "Buscar" : (L ?? "ru") == "zh" ? "搜索" : (L ?? "ru") == "hi" ? "खोज" : (L ?? "ru") == "ar" ? "بحث" : (L ?? "ru") == "pt" ? "Buscar" : (L ?? "ru") == "de" ? "Suche" : (L ?? "ru") == "fr" ? "Recherche" : "поиск", key: "ctrl+x", tapKey: "f", leaf: true} }
-          MenuBtn { b: {id: "s-interrupt", label: (L ?? "ru") == "en" ? "Interrupt" : (L ?? "ru") == "es" ? "Interrumpir" : (L ?? "ru") == "zh" ? "中断" : (L ?? "ru") == "hi" ? "रोकें" : (L ?? "ru") == "ar" ? "إيقاف" : (L ?? "ru") == "pt" ? "Interromper" : (L ?? "ru") == "de" ? "Abbrechen" : (L ?? "ru") == "fr" ? "Interrompre" : "прервать", key: "escape", leaf: true} }
-          MenuBtn { b: {id: "s-close", label: (L ?? "ru") == "en" ? "Close tab" : (L ?? "ru") == "es" ? "Cerrar pestaña" : (L ?? "ru") == "zh" ? "关闭标签" : (L ?? "ru") == "hi" ? "टैब बंद" : (L ?? "ru") == "ar" ? "إغلاق تبويب" : (L ?? "ru") == "pt" ? "Fechar aba" : (L ?? "ru") == "de" ? "Tab schließen" : (L ?? "ru") == "fr" ? "Fermer onglet" : "закр.таб", key: "ctrl+x", tapKey: "w", leaf: true} }
+          MenuBtn { b: {id: "s-jump", label: (L ?? "ru") == "en" ? "Jump to message" : (L ?? "ru") == "es" ? "Ir al mensaje" : (L ?? "ru") == "zh" ? "跳转到消息" : (L ?? "ru") == "hi" ? "संदेश पर जाएं" : (L ?? "ru") == "ar" ? "الانتقال إلى رسالة" : (L ?? "ru") == "pt" ? "Ir para mensagem" : (L ?? "ru") == "de" ? "Zur Nachricht springen" : (L ?? "ru") == "fr" ? "Aller au message" : "Перейти к сообщению", key: "ctrl+x", tapKey: "g", leaf: true} }
+          MenuBtn { b: {id: "s-fork", label: (L ?? "ru") == "en" ? "Fork session" : (L ?? "ru") == "es" ? "Bifurcar sesión" : (L ?? "ru") == "zh" ? "分叉会话" : (L ?? "ru") == "hi" ? "सत्र फोर्क करें" : (L ?? "ru") == "ar" ? "تفريع الجلسة" : (L ?? "ru") == "pt" ? "Bifurcar sessão" : (L ?? "ru") == "de" ? "Sitzung forken" : (L ?? "ru") == "fr" ? "Bifurquer la session" : "Ответвить сессию", palette: "Fork session", leaf: true} }
+          MenuBtn { b: {id: "s-compact", label: (L ?? "ru") == "en" ? "Compact session" : (L ?? "ru") == "es" ? "Compactar sesión" : (L ?? "ru") == "zh" ? "压缩会话" : (L ?? "ru") == "hi" ? "सत्र संक्षिप्त करें" : (L ?? "ru") == "ar" ? "ضغط الجلسة" : (L ?? "ru") == "pt" ? "Compactar sessão" : (L ?? "ru") == "de" ? "Sitzung komprimieren" : (L ?? "ru") == "fr" ? "Compacter la session" : "Сжать сессию", key: "ctrl+x", tapKey: "c", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "s-copy", label: (L ?? "ru") == "en" ? "Copy" : (L ?? "ru") == "es" ? "Copiar" : (L ?? "ru") == "zh" ? "复制" : (L ?? "ru") == "hi" ? "कॉपी" : (L ?? "ru") == "ar" ? "نسخ" : (L ?? "ru") == "pt" ? "Copiar" : (L ?? "ru") == "de" ? "Kopie" : (L ?? "ru") == "fr" ? "Copier" : "копия", palette: "copy", leaf: true} }
-          MenuBtn { b: {id: "s-move", label: (L ?? "ru") == "en" ? "Move" : (L ?? "ru") == "es" ? "Mover" : (L ?? "ru") == "zh" ? "移动" : (L ?? "ru") == "hi" ? "स्थानांतरित" : (L ?? "ru") == "ar" ? "نقل" : (L ?? "ru") == "pt" ? "Mover" : (L ?? "ru") == "de" ? "Verschieben" : (L ?? "ru") == "fr" ? "Déplacer" : "перенести", palette: "move", leaf: true} }
-          MenuBtn { b: {id: "s-delete", label: (L ?? "ru") == "en" ? "Delete" : (L ?? "ru") == "es" ? "Eliminar" : (L ?? "ru") == "zh" ? "删除" : (L ?? "ru") == "hi" ? "हटाएं" : (L ?? "ru") == "ar" ? "حذف" : (L ?? "ru") == "pt" ? "Excluir" : (L ?? "ru") == "de" ? "Löschen" : (L ?? "ru") == "fr" ? "Supprimer" : "удалить", key: "ctrl+d", leaf: true} }
+          MenuBtn { b: {id: "s-undo", label: (L ?? "ru") == "en" ? "Undo message" : (L ?? "ru") == "es" ? "Deshacer mensaje" : (L ?? "ru") == "zh" ? "撤销消息" : (L ?? "ru") == "hi" ? "संदेश पूर्ववत करें" : (L ?? "ru") == "ar" ? "التراجع عن الرسالة" : (L ?? "ru") == "pt" ? "Desfazer mensagem" : (L ?? "ru") == "de" ? "Nachricht rückgängig" : (L ?? "ru") == "fr" ? "Annuler le message" : "Отменить сообщение", key: "ctrl+x", tapKey: "u", leaf: true} }
+          MenuBtn { b: {id: "s-redo", label: (L ?? "ru") == "en" ? "Redo" : (L ?? "ru") == "es" ? "Rehacer" : (L ?? "ru") == "zh" ? "重做" : (L ?? "ru") == "hi" ? "फिर करें" : (L ?? "ru") == "ar" ? "إعادة" : (L ?? "ru") == "pt" ? "Refazer" : (L ?? "ru") == "de" ? "Wiederholen" : (L ?? "ru") == "fr" ? "Rétablir" : "Повторить", key: "ctrl+x", tapKey: "r", leaf: true} }
+          MenuBtn { b: {id: "s-verbosity", label: (L ?? "ru") == "en" ? "Verbosity" : (L ?? "ru") == "es" ? "Detalle" : (L ?? "ru") == "zh" ? "详细程度" : (L ?? "ru") == "hi" ? "विस्तार" : (L ?? "ru") == "ar" ? "الإسهاب" : (L ?? "ru") == "pt" ? "Detalhe" : (L ?? "ru") == "de" ? "Ausführlichkeit" : (L ?? "ru") == "fr" ? "Verbosité" : "Подробность", palette: "Verbosity", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-copy-last", label: (L ?? "ru") == "en" ? "Copy last reply" : (L ?? "ru") == "es" ? "Copiar última respuesta" : (L ?? "ru") == "zh" ? "复制最后回复" : (L ?? "ru") == "hi" ? "अंतिम उत्तर कॉपी करें" : (L ?? "ru") == "ar" ? "نسخ آخر رد" : (L ?? "ru") == "pt" ? "Copiar última resposta" : (L ?? "ru") == "de" ? "Letzte Antwort kopieren" : (L ?? "ru") == "fr" ? "Copier la dernière réponse" : "Копировать ответ", key: "ctrl+x", tapKey: "y", leaf: true} }
+          MenuBtn { b: {id: "s-copy-id", label: (L ?? "ru") == "en" ? "Copy session ID" : (L ?? "ru") == "es" ? "Copiar ID de sesión" : (L ?? "ru") == "zh" ? "复制会话ID" : (L ?? "ru") == "hi" ? "सत्र ID कॉपी करें" : (L ?? "ru") == "ar" ? "نسخ معرف الجلسة" : (L ?? "ru") == "pt" ? "Copiar ID da sessão" : (L ?? "ru") == "de" ? "Sitzungs-ID kopieren" : (L ?? "ru") == "fr" ? "Copier l'ID de session" : "Копировать ID сессии", palette: "Copy session ID", leaf: true} }
+          MenuBtn { b: {id: "s-copy-transcript", label: (L ?? "ru") == "en" ? "Copy transcript" : (L ?? "ru") == "es" ? "Copiar transcripción" : (L ?? "ru") == "zh" ? "复制记录" : (L ?? "ru") == "hi" ? "ट्रांसक्रिप्ट कॉपी करें" : (L ?? "ru") == "ar" ? "نسخ السجل" : (L ?? "ru") == "pt" ? "Copiar transcrição" : (L ?? "ru") == "de" ? "Transkript kopieren" : (L ?? "ru") == "fr" ? "Copier la transcription" : "Копировать историю", palette: "Copy session transcript", leaf: true} }
+        }
+      }
+
+      if screen == "session" && menuPage == 2 {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-session3", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "Session 3" : (L ?? "ru") == "es" ? "Sesión 3" : (L ?? "ru") == "zh" ? "会话 3" : (L ?? "ru") == "hi" ? "सत्र 3" : (L ?? "ru") == "ar" ? "الجلسة 3" : (L ?? "ru") == "pt" ? "Sessão 3" : (L ?? "ru") == "de" ? "Sitzung 3" : (L ?? "ru") == "fr" ? "Session 3" : "Сессия 3"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-session3", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-session3", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-export", label: (L ?? "ru") == "en" ? "Export transcript" : (L ?? "ru") == "es" ? "Exportar transcripción" : (L ?? "ru") == "zh" ? "导出记录" : (L ?? "ru") == "hi" ? "ट्रांसक्रिप्ट निर्यात" : (L ?? "ru") == "ar" ? "تصدير السجل" : (L ?? "ru") == "pt" ? "Exportar transcrição" : (L ?? "ru") == "de" ? "Transkript exportieren" : (L ?? "ru") == "fr" ? "Exporter la transcription" : "Экспорт истории", key: "ctrl+x", tapKey: "x", leaf: true} }
+          MenuBtn { b: {id: "s-subagent", label: (L ?? "ru") == "en" ? "Subagent picker" : (L ?? "ru") == "es" ? "Selector de subagente" : (L ?? "ru") == "zh" ? "子代理选择" : (L ?? "ru") == "hi" ? "सब-एजेंट चयन" : (L ?? "ru") == "ar" ? "اختيار الوكيل الفرعي" : (L ?? "ru") == "pt" ? "Seletor de subagente" : (L ?? "ru") == "de" ? "Subagent-Auswahl" : (L ?? "ru") == "fr" ? "Sélecteur de sous-agent" : "Выбор субагента", key: "down", leaf: true} }
+          MenuBtn { b: {id: "s-sidebar", label: (L ?? "ru") == "en" ? "Show sidebar" : (L ?? "ru") == "es" ? "Mostrar barra lateral" : (L ?? "ru") == "zh" ? "显示侧边栏" : (L ?? "ru") == "hi" ? "साइडबार दिखाएं" : (L ?? "ru") == "ar" ? "إظهار الشريط الجانبي" : (L ?? "ru") == "pt" ? "Mostrar barra lateral" : (L ?? "ru") == "de" ? "Seitenleiste anzeigen" : (L ?? "ru") == "fr" ? "Afficher la barre latérale" : "Показать боковую панель", key: "ctrl+x", tapKey: "b", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-terminal", label: (L ?? "ru") == "en" ? "Terminal pane" : (L ?? "ru") == "es" ? "Panel de terminal" : (L ?? "ru") == "zh" ? "终端面板" : (L ?? "ru") == "hi" ? "टर्मिनल पैनल" : (L ?? "ru") == "ar" ? "لوحة الطرفية" : (L ?? "ru") == "pt" ? "Painel do terminal" : (L ?? "ru") == "de" ? "Terminalbereich" : (L ?? "ru") == "fr" ? "Panneau terminal" : "Панель терминала", key: "ctrl+x", tapKey: "t", leaf: true} }
+          MenuBtn { b: {id: "s-selterm", label: (L ?? "ru") == "en" ? "Select terminal" : (L ?? "ru") == "es" ? "Seleccionar terminal" : (L ?? "ru") == "zh" ? "选择终端" : (L ?? "ru") == "hi" ? "टर्मिनल चुनें" : (L ?? "ru") == "ar" ? "اختيار الطرفية" : (L ?? "ru") == "pt" ? "Selecionar terminal" : (L ?? "ru") == "de" ? "Terminal wählen" : (L ?? "ru") == "fr" ? "Sélectionner le terminal" : "Выбрать терминал", key: "ctrl+x", tapKey: "down", leaf: true} }
+          MenuBtn { b: {id: "s-newterm", label: (L ?? "ru") == "en" ? "New terminal" : (L ?? "ru") == "es" ? "Nuevo terminal" : (L ?? "ru") == "zh" ? "新终端" : (L ?? "ru") == "hi" ? "नया टर्मिनल" : (L ?? "ru") == "ar" ? "طرفية جديدة" : (L ?? "ru") == "pt" ? "Novo terminal" : (L ?? "ru") == "de" ? "Neues Terminal" : (L ?? "ru") == "fr" ? "Nouveau terminal" : "Новый терминал", palette: "New terminal", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "s-sideq", label: (L ?? "ru") == "en" ? "Side question" : (L ?? "ru") == "es" ? "Pregunta lateral" : (L ?? "ru") == "zh" ? "附带问题" : (L ?? "ru") == "hi" ? "साइड सवाल" : (L ?? "ru") == "ar" ? "سؤال جانبي" : (L ?? "ru") == "pt" ? "Pergunta lateral" : (L ?? "ru") == "de" ? "Nebenfrage" : (L ?? "ru") == "fr" ? "Question annexe" : "Доп. вопрос (one-shot)", palette: "Ask a side question", leaf: true} }
+          MenuBtn { b: {id: "s-timeline", label: (L ?? "ru") == "en" ? "Timeline" : (L ?? "ru") == "es" ? "Cronología" : (L ?? "ru") == "zh" ? "时间线" : (L ?? "ru") == "hi" ? "टाइमलाइन" : (L ?? "ru") == "ar" ? "الجدول الزمني" : (L ?? "ru") == "pt" ? "Linha do tempo" : (L ?? "ru") == "de" ? "Zeitachse" : (L ?? "ru") == "fr" ? "Chronologie" : "Таймлайн", key: "ctrl+x", tapKey: "g", leaf: true} }
+          MenuBtn { b: {id: "s-move", label: (L ?? "ru") == "en" ? "Move session" : (L ?? "ru") == "es" ? "Mover sesión" : (L ?? "ru") == "zh" ? "移动会话" : (L ?? "ru") == "hi" ? "सत्र स्थानांतरित करें" : (L ?? "ru") == "ar" ? "نقل الجلسة" : (L ?? "ru") == "pt" ? "Mover sessão" : (L ?? "ru") == "de" ? "Sitzung verschieben" : (L ?? "ru") == "fr" ? "Déplacer la session" : "Перенести сессию", palette: "Move session", leaf: true} }
         }
       }
 
@@ -617,19 +646,14 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "esc-agent", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "a-model", label: (L ?? "ru") == "en" ? "Model" : (L ?? "ru") == "es" ? "Modelo" : (L ?? "ru") == "zh" ? "模型" : (L ?? "ru") == "hi" ? "मॉडल" : (L ?? "ru") == "ar" ? "النموذج" : (L ?? "ru") == "pt" ? "Modelo" : (L ?? "ru") == "de" ? "Modell" : (L ?? "ru") == "fr" ? "Modèle" : "модель", key: "ctrl+x", tapKey: "m", leaf: true} }
-          MenuBtn { b: {id: "a-variant", label: (L ?? "ru") == "en" ? "Variant" : (L ?? "ru") == "es" ? "Variante" : (L ?? "ru") == "zh" ? "变体" : (L ?? "ru") == "hi" ? "वेरिएंट" : (L ?? "ru") == "ar" ? "البديل" : (L ?? "ru") == "pt" ? "Variante" : (L ?? "ru") == "de" ? "Variante" : (L ?? "ru") == "fr" ? "Variante" : "вариант", key: "ctrl+t", leaf: true} }
-          MenuBtn { b: {id: "a-cycle", label: (L ?? "ru") == "en" ? "Agent cycle" : (L ?? "ru") == "es" ? "Ciclo agente" : (L ?? "ru") == "zh" ? "切换代理" : (L ?? "ru") == "hi" ? "एजेंट चक्र" : (L ?? "ru") == "ar" ? "دورة الوكيل" : (L ?? "ru") == "pt" ? "Ciclo agente" : (L ?? "ru") == "de" ? "Agent-Zyklus" : (L ?? "ru") == "fr" ? "Cycle agent" : "цикл агента", key: "shift+tab", leaf: true} }
+          MenuBtn { b: {id: "a-model", label: (L ?? "ru") == "en" ? "Switch model" : (L ?? "ru") == "es" ? "Cambiar modelo" : (L ?? "ru") == "zh" ? "切换模型" : (L ?? "ru") == "hi" ? "मॉडल बदलें" : (L ?? "ru") == "ar" ? "تبديل النموذج" : (L ?? "ru") == "pt" ? "Trocar modelo" : (L ?? "ru") == "de" ? "Modell wechseln" : (L ?? "ru") == "fr" ? "Changer de modèle" : "Переключить модель", key: "ctrl+x", tapKey: "m", leaf: true} }
+          MenuBtn { b: {id: "a-agent", label: (L ?? "ru") == "en" ? "Switch agent" : (L ?? "ru") == "es" ? "Cambiar agente" : (L ?? "ru") == "zh" ? "切换代理" : (L ?? "ru") == "hi" ? "एजेंट बदलें" : (L ?? "ru") == "ar" ? "تبديل الوكيل" : (L ?? "ru") == "pt" ? "Trocar agente" : (L ?? "ru") == "de" ? "Agent wechseln" : (L ?? "ru") == "fr" ? "Changer d'agent" : "Переключить агента", key: "ctrl+x", tapKey: "a", leaf: true} }
+          MenuBtn { b: {id: "a-mcp", label: (L ?? "ru") == "en" ? "MCP servers" : (L ?? "ru") == "es" ? "Servidores MCP" : (L ?? "ru") == "zh" ? "MCP服务器" : (L ?? "ru") == "hi" ? "MCP सर्वर" : (L ?? "ru") == "ar" ? "خوادم MCP" : (L ?? "ru") == "pt" ? "Servidores MCP" : (L ?? "ru") == "de" ? "MCP-Server" : (L ?? "ru") == "fr" ? "Serveurs MCP" : "Серверы MCP", palette: "MCP servers", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "a-list", label: (L ?? "ru") == "en" ? "Agents" : (L ?? "ru") == "es" ? "Agentes" : (L ?? "ru") == "zh" ? "代理们" : (L ?? "ru") == "hi" ? "एजेंट्स" : (L ?? "ru") == "ar" ? "الوكلاء" : (L ?? "ru") == "pt" ? "Agentes" : (L ?? "ru") == "de" ? "Agenten" : (L ?? "ru") == "fr" ? "Agents" : "агенты", key: "ctrl+x", tapKey: "a", leaf: true} }
-          MenuBtn { b: {id: "a-cmd", label: (L ?? "ru") == "en" ? "Commands" : (L ?? "ru") == "es" ? "Comandos" : (L ?? "ru") == "zh" ? "命令" : (L ?? "ru") == "hi" ? "कमांड" : (L ?? "ru") == "ar" ? "الأوامر" : (L ?? "ru") == "pt" ? "Comandos" : (L ?? "ru") == "de" ? "Befehle" : (L ?? "ru") == "fr" ? "Commandes" : "команды", key: "ctrl+p", leaf: true} }
-          MenuBtn { b: {id: "a-status", label: (L ?? "ru") == "en" ? "Status" : (L ?? "ru") == "es" ? "Estado" : (L ?? "ru") == "zh" ? "状态" : (L ?? "ru") == "hi" ? "स्थिति" : (L ?? "ru") == "ar" ? "الحالة" : (L ?? "ru") == "pt" ? "Status" : (L ?? "ru") == "de" ? "Status" : (L ?? "ru") == "fr" ? "Statut" : "статус", key: "ctrl+x", tapKey: "s", leaf: true} }
-        }
-        Row { height: 40; gap: 0
-          MenuBtn { b: {id: "a-provider", label: (L ?? "ru") == "en" ? "Provider" : (L ?? "ru") == "es" ? "Proveedor" : (L ?? "ru") == "zh" ? "提供商" : (L ?? "ru") == "hi" ? "प्रदाता" : (L ?? "ru") == "ar" ? "المزود" : (L ?? "ru") == "pt" ? "Provedor" : (L ?? "ru") == "de" ? "Anbieter" : (L ?? "ru") == "fr" ? "Fournisseur" : "провайдер", palette: "provider", leaf: true} }
-          MenuBtn { b: {id: "a-mcp", label: "MCP", palette: "mcp", leaf: true} }
-          MenuBtn { b: {id: "a-usage", label: (L ?? "ru") == "en" ? "Limits" : (L ?? "ru") == "es" ? "Límites" : (L ?? "ru") == "zh" ? "限额" : (L ?? "ru") == "hi" ? "सीमाएं" : (L ?? "ru") == "ar" ? "الحدود" : (L ?? "ru") == "pt" ? "Limites" : (L ?? "ru") == "de" ? "Limits" : (L ?? "ru") == "fr" ? "Limites" : "лимиты", palette: "usage", leaf: true} }
+          MenuBtn { b: {id: "a-variant", label: (L ?? "ru") == "en" ? "Variant cycle" : (L ?? "ru") == "es" ? "Ciclo de variantes" : (L ?? "ru") == "zh" ? "变体循环" : (L ?? "ru") == "hi" ? "वेरिएंट चक्र" : (L ?? "ru") == "ar" ? "دورة البدائل" : (L ?? "ru") == "pt" ? "Ciclo de variantes" : (L ?? "ru") == "de" ? "Variantenzyklus" : (L ?? "ru") == "fr" ? "Cycle de variantes" : "Цикл вариантов", key: "ctrl+t", leaf: true} }
+          MenuBtn { b: {id: "a-cycle", label: (L ?? "ru") == "en" ? "Agent cycle" : (L ?? "ru") == "es" ? "Ciclo de agente" : (L ?? "ru") == "zh" ? "代理循环" : (L ?? "ru") == "hi" ? "एजेंट चक्र" : (L ?? "ru") == "ar" ? "دورة الوكيل" : (L ?? "ru") == "pt" ? "Ciclo de agente" : (L ?? "ru") == "de" ? "Agentenzyklus" : (L ?? "ru") == "fr" ? "Cycle d'agent" : "Цикл агента", key: "shift+tab", leaf: true} }
+          MenuBtn { b: {id: "a-cmd", label: (L ?? "ru") == "en" ? "Commands" : (L ?? "ru") == "es" ? "Comandos" : (L ?? "ru") == "zh" ? "命令" : (L ?? "ru") == "hi" ? "कमांड" : (L ?? "ru") == "ar" ? "الأوامر" : (L ?? "ru") == "pt" ? "Comandos" : (L ?? "ru") == "de" ? "Befehle" : (L ?? "ru") == "fr" ? "Commandes" : "Команды", key: "ctrl+p", leaf: true} }
         }
       }
 
@@ -641,19 +665,62 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "esc-prompt", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "p-promts", label: (L ?? "ru") == "en" ? "Prompts" : (L ?? "ru") == "es" ? "Prompts" : (L ?? "ru") == "zh" ? "提示词" : (L ?? "ru") == "hi" ? "प्रॉम्प्ट" : (L ?? "ru") == "ar" ? "الموجهات" : (L ?? "ru") == "pt" ? "Prompts" : (L ?? "ru") == "de" ? "Prompts" : (L ?? "ru") == "fr" ? "Prompts" : "промты", text: "/promt ", leaf: true} }
-          MenuBtn { b: {id: "p-editor", label: (L ?? "ru") == "en" ? "Editor" : (L ?? "ru") == "es" ? "Editor" : (L ?? "ru") == "zh" ? "编辑器" : (L ?? "ru") == "hi" ? "एडिटर" : (L ?? "ru") == "ar" ? "المحرر" : (L ?? "ru") == "pt" ? "Editor" : (L ?? "ru") == "de" ? "Editor" : (L ?? "ru") == "fr" ? "Éditeur" : "редактор", key: "ctrl+x", tapKey: "e", leaf: true} }
-          MenuBtn { b: {id: "p-clear", label: (L ?? "ru") == "en" ? "Clear" : (L ?? "ru") == "es" ? "Limpiar" : (L ?? "ru") == "zh" ? "清空" : (L ?? "ru") == "hi" ? "साफ़ करें" : (L ?? "ru") == "ar" ? "مسح" : (L ?? "ru") == "pt" ? "Limpar" : (L ?? "ru") == "de" ? "Leeren" : (L ?? "ru") == "fr" ? "Effacer" : "очистить", key: "ctrl+c", leaf: true} }
+          MenuBtn { b: {id: "p-queue", label: (L ?? "ru") == "en" ? "Queue prompt" : (L ?? "ru") == "es" ? "Poner en cola" : (L ?? "ru") == "zh" ? "排队提示" : (L ?? "ru") == "hi" ? "प्रॉम्प्ट कतार में" : (L ?? "ru") == "ar" ? "وضع الطلب في الطابور" : (L ?? "ru") == "pt" ? "Enfileirar prompt" : (L ?? "ru") == "de" ? "Prompt einreihen" : (L ?? "ru") == "fr" ? "Mettre en file" : "Поставить в очередь", key: "ctrl+x", tapKey: "return", leaf: true} }
+          MenuBtn { b: {id: "p-skills", label: (L ?? "ru") == "en" ? "Skills" : (L ?? "ru") == "es" ? "Habilidades" : (L ?? "ru") == "zh" ? "技能" : (L ?? "ru") == "hi" ? "स्किल्स" : (L ?? "ru") == "ar" ? "المهارات" : (L ?? "ru") == "pt" ? "Skills" : (L ?? "ru") == "de" ? "Skills" : (L ?? "ru") == "fr" ? "Skills" : "Навыки", palette: "Skills", leaf: true} }
+          MenuBtn { b: {id: "p-promts", label: (L ?? "ru") == "en" ? "Prompts" : (L ?? "ru") == "es" ? "Prompts" : (L ?? "ru") == "zh" ? "提示词" : (L ?? "ru") == "hi" ? "प्रॉम्प्ट" : (L ?? "ru") == "ar" ? "الموجهات" : (L ?? "ru") == "pt" ? "Prompts" : (L ?? "ru") == "de" ? "Prompts" : (L ?? "ru") == "fr" ? "Prompts" : "Промты", text: "/promt ", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "p-queue", label: (L ?? "ru") == "en" ? "Queue" : (L ?? "ru") == "es" ? "Cola" : (L ?? "ru") == "zh" ? "队列" : (L ?? "ru") == "hi" ? "कतार" : (L ?? "ru") == "ar" ? "الطابور" : (L ?? "ru") == "pt" ? "Fila" : (L ?? "ru") == "de" ? "Warteschlange" : (L ?? "ru") == "fr" ? "File" : "очередь", key: "ctrl+x", tapKey: "return", leaf: true} }
-          MenuBtn { b: {id: "p-images", label: (L ?? "ru") == "en" ? "Attachments" : (L ?? "ru") == "es" ? "Adjuntos" : (L ?? "ru") == "zh" ? "附件" : (L ?? "ru") == "hi" ? "अटैचमेंट" : (L ?? "ru") == "ar" ? "مرفقات" : (L ?? "ru") == "pt" ? "Anexos" : (L ?? "ru") == "de" ? "Anhänge" : (L ?? "ru") == "fr" ? "Pièces jointes" : "вложения", key: "ctrl+x", tapKey: "i", leaf: true} }
-          MenuBtn { b: {id: "p-stash", label: "stash", palette: "stash", leaf: true} }
+          MenuBtn { b: {id: "p-editor", label: (L ?? "ru") == "en" ? "Editor" : (L ?? "ru") == "es" ? "Editor" : (L ?? "ru") == "zh" ? "编辑器" : (L ?? "ru") == "hi" ? "एडिटर" : (L ?? "ru") == "ar" ? "المحرر" : (L ?? "ru") == "pt" ? "Editor" : (L ?? "ru") == "de" ? "Editor" : (L ?? "ru") == "fr" ? "Éditeur" : "Редактор", key: "ctrl+x", tapKey: "e", leaf: true} }
+          MenuBtn { b: {id: "p-clear", label: (L ?? "ru") == "en" ? "Clear input" : (L ?? "ru") == "es" ? "Limpiar entrada" : (L ?? "ru") == "zh" ? "清空输入" : (L ?? "ru") == "hi" ? "इनपुट साफ़ करें" : (L ?? "ru") == "ar" ? "مسح الإدخال" : (L ?? "ru") == "pt" ? "Limpar entrada" : (L ?? "ru") == "de" ? "Eingabe leeren" : (L ?? "ru") == "fr" ? "Effacer la saisie" : "Очистить ввод", key: "ctrl+c", leaf: true} }
+          MenuBtn { b: {id: "p-images", label: (L ?? "ru") == "en" ? "Attachments" : (L ?? "ru") == "es" ? "Adjuntos" : (L ?? "ru") == "zh" ? "附件" : (L ?? "ru") == "hi" ? "अटैचमेंट" : (L ?? "ru") == "ar" ? "المرفقات" : (L ?? "ru") == "pt" ? "Anexos" : (L ?? "ru") == "de" ? "Anhänge" : (L ?? "ru") == "fr" ? "Pièces jointes" : "Вложения", key: "ctrl+x", tapKey: "i", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "p-btw", label: "/btw", text: "/btw ", leaf: true} }
-          MenuBtn { b: {id: "p-shell", label: (L ?? "ru") == "en" ? "Shell !" : (L ?? "ru") == "es" ? "Shell !" : (L ?? "ru") == "zh" ? "Shell !" : (L ?? "ru") == "hi" ? "Shell !" : (L ?? "ru") == "ar" ? "Shell !" : (L ?? "ru") == "pt" ? "Shell !" : (L ?? "ru") == "de" ? "Shell !" : (L ?? "ru") == "fr" ? "Shell !" : "shell !", text: "!", leaf: true} }
+          MenuBtn { b: {id: "p-btw", label: (L ?? "ru") == "en" ? "Side question" : (L ?? "ru") == "es" ? "Pregunta lateral" : (L ?? "ru") == "zh" ? "附带问题" : (L ?? "ru") == "hi" ? "साइड सवाल" : (L ?? "ru") == "ar" ? "سؤال جانبي" : (L ?? "ru") == "pt" ? "Pergunta lateral" : (L ?? "ru") == "de" ? "Nebenfrage" : (L ?? "ru") == "fr" ? "Question annexe" : "Доп. вопрос", palette: "Ask a side question", leaf: true} }
+          MenuBtn { b: {id: "p-stash", label: (L ?? "ru") == "en" ? "Stash" : (L ?? "ru") == "es" ? "Guardar" : (L ?? "ru") == "zh" ? "暂存" : (L ?? "ru") == "hi" ? "स्टैश" : (L ?? "ru") == "ar" ? "تخزين" : (L ?? "ru") == "pt" ? "Guardar" : (L ?? "ru") == "de" ? "Ablage" : (L ?? "ru") == "fr" ? "Réserver" : "Скрыть/стэш", palette: "stash", leaf: true} }
           MenuBtn { b: {id: "p-at", label: (L ?? "ru") == "en" ? "@ file" : (L ?? "ru") == "es" ? "@ archivo" : (L ?? "ru") == "zh" ? "@ 文件" : (L ?? "ru") == "hi" ? "@ फ़ाइल" : (L ?? "ru") == "ar" ? "@ ملف" : (L ?? "ru") == "pt" ? "@ arquivo" : (L ?? "ru") == "de" ? "@ Datei" : (L ?? "ru") == "fr" ? "@ fichier" : "@ файл", text: "@", leaf: true} }
+        }
+      }
+
+      if screen == "system" {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-system", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "System" : (L ?? "ru") == "es" ? "Sistema" : (L ?? "ru") == "zh" ? "系统" : (L ?? "ru") == "hi" ? "सिस्टम" : (L ?? "ru") == "ar" ? "النظام" : (L ?? "ru") == "pt" ? "Sistema" : (L ?? "ru") == "de" ? "System" : (L ?? "ru") == "fr" ? "Système" : "Система"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-system", label: "=>", width: 48, go: "next"} }
+          MenuBtnFixed { b: {id: "esc-system", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "sy-settings", label: (L ?? "ru") == "en" ? "Open settings" : (L ?? "ru") == "es" ? "Abrir ajustes" : (L ?? "ru") == "zh" ? "打开设置" : (L ?? "ru") == "hi" ? "सेटिंग्स खोलें" : (L ?? "ru") == "ar" ? "فتح الإعدادات" : (L ?? "ru") == "pt" ? "Abrir ajustes" : (L ?? "ru") == "de" ? "Einstellungen öffnen" : (L ?? "ru") == "fr" ? "Ouvrir les réglages" : "Открыть настройки", palette: "Open settings", leaf: true} }
+          MenuBtn { b: {id: "sy-status", label: (L ?? "ru") == "en" ? "View status" : (L ?? "ru") == "es" ? "Ver estado" : (L ?? "ru") == "zh" ? "查看状态" : (L ?? "ru") == "hi" ? "स्थिति देखें" : (L ?? "ru") == "ar" ? "عرض الحالة" : (L ?? "ru") == "pt" ? "Ver status" : (L ?? "ru") == "de" ? "Status anzeigen" : (L ?? "ru") == "fr" ? "Voir le statut" : "Статус", key: "ctrl+x", tapKey: "s", leaf: true} }
+          MenuBtn { b: {id: "sy-update", label: (L ?? "ru") == "en" ? "Update OpenCode" : (L ?? "ru") == "es" ? "Actualizar OpenCode" : (L ?? "ru") == "zh" ? "更新OpenCode" : (L ?? "ru") == "hi" ? "OpenCode अपडेट करें" : (L ?? "ru") == "ar" ? "تحديث OpenCode" : (L ?? "ru") == "pt" ? "Atualizar OpenCode" : (L ?? "ru") == "de" ? "OpenCode aktualisieren" : (L ?? "ru") == "fr" ? "Mettre à jour OpenCode" : "Обновить OpenCode", palette: "Update OpenCode", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "sy-pair", label: (L ?? "ru") == "en" ? "Pair device" : (L ?? "ru") == "es" ? "Emparejar dispositivo" : (L ?? "ru") == "zh" ? "配对设备" : (L ?? "ru") == "hi" ? "डिवाइस पेयर करें" : (L ?? "ru") == "ar" ? "إقران الجهاز" : (L ?? "ru") == "pt" ? "Emparelhar dispositivo" : (L ?? "ru") == "de" ? "Gerät koppeln" : (L ?? "ru") == "fr" ? "Appairer l'appareil" : "Сопрячь устройство", palette: "Pair device", leaf: true} }
+          MenuBtn { b: {id: "sy-reload", label: (L ?? "ru") == "en" ? "Reload config" : (L ?? "ru") == "es" ? "Recargar config" : (L ?? "ru") == "zh" ? "重载配置" : (L ?? "ru") == "hi" ? "कॉन्फ़िग रीलोड" : (L ?? "ru") == "ar" ? "إعادة تحميل الإعدادات" : (L ?? "ru") == "pt" ? "Recarregar config" : (L ?? "ru") == "de" ? "Config neu laden" : (L ?? "ru") == "fr" ? "Recharger la config" : "Перезагрузить конфиг", palette: "Reload configuration", leaf: true} }
+          MenuBtn { b: {id: "sy-debug", label: (L ?? "ru") == "en" ? "Debug info" : (L ?? "ru") == "es" ? "Info de depuración" : (L ?? "ru") == "zh" ? "调试信息" : (L ?? "ru") == "hi" ? "डीबग जानकारी" : (L ?? "ru") == "ar" ? "معلومات التصحيح" : (L ?? "ru") == "pt" ? "Info de debug" : (L ?? "ru") == "de" ? "Debug-Info" : (L ?? "ru") == "fr" ? "Infos de débogage" : "Отладочная информация", palette: "View debug info", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "sy-theme", label: (L ?? "ru") == "en" ? "Switch theme" : (L ?? "ru") == "es" ? "Cambiar tema" : (L ?? "ru") == "zh" ? "切换主题" : (L ?? "ru") == "hi" ? "थीम बदलें" : (L ?? "ru") == "ar" ? "تبديل السمة" : (L ?? "ru") == "pt" ? "Trocar tema" : (L ?? "ru") == "de" ? "Thema wechseln" : (L ?? "ru") == "fr" ? "Changer de thème" : "Переключить тему", palette: "Switch theme", leaf: true} }
+          MenuBtn { b: {id: "sy-help", label: (L ?? "ru") == "en" ? "Help" : (L ?? "ru") == "es" ? "Ayuda" : (L ?? "ru") == "zh" ? "帮助" : (L ?? "ru") == "hi" ? "मदद" : (L ?? "ru") == "ar" ? "مساعدة" : (L ?? "ru") == "pt" ? "Ajuda" : (L ?? "ru") == "de" ? "Hilfe" : (L ?? "ru") == "fr" ? "Aide" : "Справка", palette: "Help", leaf: true} }
+          MenuBtn { b: {id: "sy-docs", label: (L ?? "ru") == "en" ? "Open docs" : (L ?? "ru") == "es" ? "Abrir docs" : (L ?? "ru") == "zh" ? "打开文档" : (L ?? "ru") == "hi" ? "डॉक्स खोलें" : (L ?? "ru") == "ar" ? "فتح التوثيق" : (L ?? "ru") == "pt" ? "Abrir docs" : (L ?? "ru") == "de" ? "Doku öffnen" : (L ?? "ru") == "fr" ? "Ouvrir la doc" : "Открыть документацию", palette: "Open docs", leaf: true} }
+        }
+      }
+
+      if screen == "system" && menuPage == 1 {
+        Row { height: 40; gap: 0
+          MenuBtnFixed { b: {id: "back-system2", label: "<=", width: 48, go: "back", parent: "main"} }
+          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "System 2" : (L ?? "ru") == "es" ? "Sistema 2" : (L ?? "ru") == "zh" ? "系统 2" : (L ?? "ru") == "hi" ? "सिस्टम 2" : (L ?? "ru") == "ar" ? "النظام 2" : (L ?? "ru") == "pt" ? "Sistema 2" : (L ?? "ru") == "de" ? "System 2" : (L ?? "ru") == "fr" ? "Système 2" : "Система 2"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
+          MenuBtnFixed { b: {id: "fwd-system2", label: "=>", width: 48, dim: true, muted: true} }
+          MenuBtnFixed { b: {id: "esc-system2", label: "esc", width: 52, go: "root"} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "sy-exit", label: (L ?? "ru") == "en" ? "Exit" : (L ?? "ru") == "es" ? "Salir" : (L ?? "ru") == "zh" ? "退出" : (L ?? "ru") == "hi" ? "बाहर निकलें" : (L ?? "ru") == "ar" ? "خروج" : (L ?? "ru") == "pt" ? "Sair" : (L ?? "ru") == "de" ? "Beenden" : (L ?? "ru") == "fr" ? "Quitter" : "Выход", key: "ctrl+x", tapKey: "q", leaf: true} }
+          MenuBtn { b: {id: "sy-console", label: (L ?? "ru") == "en" ? "Toggle console" : (L ?? "ru") == "es" ? "Alternar consola" : (L ?? "ru") == "zh" ? "切换控制台" : (L ?? "ru") == "hi" ? "कंसोल टॉगल करें" : (L ?? "ru") == "ar" ? "تبديل وحدة التحكم" : (L ?? "ru") == "pt" ? "Alternar console" : (L ?? "ru") == "de" ? "Konsole umschalten" : (L ?? "ru") == "fr" ? "Basculer la console" : "Переключить консоль", palette: "Toggle console", leaf: true} }
+          MenuBtn { b: {id: "sy-usage", label: (L ?? "ru") == "en" ? "Usage statistics" : (L ?? "ru") == "es" ? "Estadísticas de uso" : (L ?? "ru") == "zh" ? "使用统计" : (L ?? "ru") == "hi" ? "उपयोग आंकड़े" : (L ?? "ru") == "ar" ? "إحصاءات الاستخدام" : (L ?? "ru") == "pt" ? "Estatísticas de uso" : (L ?? "ru") == "de" ? "Nutzungsstatistik" : (L ?? "ru") == "fr" ? "Statistiques d'utilisation" : "Статистика использования", palette: "Usage statistics", leaf: true} }
+        }
+        Row { height: 40; gap: 0
+          MenuBtn { b: {id: "sy-plugins", label: (L ?? "ru") == "en" ? "Plugins" : (L ?? "ru") == "es" ? "Plugins" : (L ?? "ru") == "zh" ? "插件" : (L ?? "ru") == "hi" ? "प्लगइन्स" : (L ?? "ru") == "ar" ? "الإضافات" : (L ?? "ru") == "pt" ? "Plugins" : (L ?? "ru") == "de" ? "Plugins" : (L ?? "ru") == "fr" ? "Plugins" : "Плагины", palette: "Plugins", leaf: true} }
+          MenuBtn { b: {id: "sy-cmds", label: (L ?? "ru") == "en" ? "Commands" : (L ?? "ru") == "es" ? "Comandos" : (L ?? "ru") == "zh" ? "命令" : (L ?? "ru") == "hi" ? "कमांड" : (L ?? "ru") == "ar" ? "الأوامر" : (L ?? "ru") == "pt" ? "Comandos" : (L ?? "ru") == "de" ? "Befehle" : (L ?? "ru") == "fr" ? "Commandes" : "Команды", key: "ctrl+p", leaf: true} }
+          MenuBtn { b: {id: "sy-restart", label: (L ?? "ru") == "en" ? "Restart service" : (L ?? "ru") == "es" ? "Reiniciar servicio" : (L ?? "ru") == "zh" ? "重启服务" : (L ?? "ru") == "hi" ? "सेवा पुनः आरंभ" : (L ?? "ru") == "ar" ? "إعادة تشغيل الخدمة" : (L ?? "ru") == "pt" ? "Reiniciar serviço" : (L ?? "ru") == "de" ? "Dienst neu starten" : (L ?? "ru") == "fr" ? "Redémarrer le service" : "Перезапуск сервиса", palette: "Restart service", leaf: true} }
         }
       }
 
@@ -665,14 +732,14 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "esc-settings", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "st-theme", label: (L ?? "ru") == "en" ? "Theme" : (L ?? "ru") == "es" ? "Tema" : (L ?? "ru") == "zh" ? "主题" : (L ?? "ru") == "hi" ? "थीम" : (L ?? "ru") == "ar" ? "السمة" : (L ?? "ru") == "pt" ? "Tema" : (L ?? "ru") == "de" ? "Thema" : (L ?? "ru") == "fr" ? "Thème" : "тема", palette: "theme", leaf: true} }
-          MenuBtn { b: {id: "st-settings", label: (L ?? "ru") == "en" ? "Settings" : (L ?? "ru") == "es" ? "Ajustes" : (L ?? "ru") == "zh" ? "设置" : (L ?? "ru") == "hi" ? "सेटिंग्स" : (L ?? "ru") == "ar" ? "الإعدادات" : (L ?? "ru") == "pt" ? "Ajustes" : (L ?? "ru") == "de" ? "Einstellungen" : (L ?? "ru") == "fr" ? "Réglages" : "настройки", palette: "settings", leaf: true} }
-          MenuBtn { b: {id: "st-reload", label: (L ?? "ru") == "en" ? "Reload" : (L ?? "ru") == "es" ? "Recargar" : (L ?? "ru") == "zh" ? "重载" : (L ?? "ru") == "hi" ? "रीलोड" : (L ?? "ru") == "ar" ? "إعادة تحميل" : (L ?? "ru") == "pt" ? "Recarregar" : (L ?? "ru") == "de" ? "Neu laden" : (L ?? "ru") == "fr" ? "Recharger" : "перезагруз.", palette: "reload", leaf: true} }
+          MenuBtn { b: {id: "st-settings", label: (L ?? "ru") == "en" ? "Open settings" : (L ?? "ru") == "es" ? "Abrir ajustes" : (L ?? "ru") == "zh" ? "打开设置" : (L ?? "ru") == "hi" ? "सेटिंग्स खोलें" : (L ?? "ru") == "ar" ? "فتح الإعدادات" : (L ?? "ru") == "pt" ? "Abrir ajustes" : (L ?? "ru") == "de" ? "Einstellungen öffnen" : (L ?? "ru") == "fr" ? "Ouvrir les réglages" : "Открыть настройки", palette: "Open settings", leaf: true} }
+          MenuBtn { b: {id: "st-theme", label: (L ?? "ru") == "en" ? "Switch theme" : (L ?? "ru") == "es" ? "Cambiar tema" : (L ?? "ru") == "zh" ? "切换主题" : (L ?? "ru") == "hi" ? "थीम बदलें" : (L ?? "ru") == "ar" ? "تبديل السمة" : (L ?? "ru") == "pt" ? "Trocar tema" : (L ?? "ru") == "de" ? "Thema wechseln" : (L ?? "ru") == "fr" ? "Changer de thème" : "Переключить тему", palette: "Switch theme", leaf: true} }
+          MenuBtn { b: {id: "st-reload", label: (L ?? "ru") == "en" ? "Reload config" : (L ?? "ru") == "es" ? "Recargar config" : (L ?? "ru") == "zh" ? "重载配置" : (L ?? "ru") == "hi" ? "कॉन्फ़िग रीलोड" : (L ?? "ru") == "ar" ? "إعادة تحميل الإعدادات" : (L ?? "ru") == "pt" ? "Recarregar config" : (L ?? "ru") == "de" ? "Config neu laden" : (L ?? "ru") == "fr" ? "Recharger la config" : "Перезагрузить конфиг", palette: "Reload configuration", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "st-keybinds", label: (L ?? "ru") == "en" ? "Keybinds" : (L ?? "ru") == "es" ? "Teclas" : (L ?? "ru") == "zh" ? "按键" : (L ?? "ru") == "hi" ? "कीबाइंड" : (L ?? "ru") == "ar" ? "المفاتيح" : (L ?? "ru") == "pt" ? "Teclas" : (L ?? "ru") == "de" ? "Tasten" : (L ?? "ru") == "fr" ? "Raccourcis" : "клавиши", palette: "keybind", leaf: true} }
-          MenuBtn { b: {id: "st-status", label: (L ?? "ru") == "en" ? "Status" : (L ?? "ru") == "es" ? "Estado" : (L ?? "ru") == "zh" ? "状态" : (L ?? "ru") == "hi" ? "स्थिति" : (L ?? "ru") == "ar" ? "الحالة" : (L ?? "ru") == "pt" ? "Status" : (L ?? "ru") == "de" ? "Status" : (L ?? "ru") == "fr" ? "Statut" : "статус", key: "ctrl+x", tapKey: "s", leaf: true} }
-          MenuBtn { b: {id: "st-help", label: "help", palette: "help", leaf: true} }
+          MenuBtn { b: {id: "st-keybinds", label: (L ?? "ru") == "en" ? "Keybinds" : (L ?? "ru") == "es" ? "Teclas" : (L ?? "ru") == "zh" ? "按键绑定" : (L ?? "ru") == "hi" ? "कीबाइंड" : (L ?? "ru") == "ar" ? "اختصارات المفاتيح" : (L ?? "ru") == "pt" ? "Atalhos" : (L ?? "ru") == "de" ? "Tastenbelegung" : (L ?? "ru") == "fr" ? "Raccourcis" : "Клавиши", palette: "keybind", leaf: true} }
+          MenuBtn { b: {id: "st-status", label: (L ?? "ru") == "en" ? "View status" : (L ?? "ru") == "es" ? "Ver estado" : (L ?? "ru") == "zh" ? "查看状态" : (L ?? "ru") == "hi" ? "स्थिति देखें" : (L ?? "ru") == "ar" ? "عرض الحالة" : (L ?? "ru") == "pt" ? "Ver status" : (L ?? "ru") == "de" ? "Status anzeigen" : (L ?? "ru") == "fr" ? "Voir le statut" : "Статус", key: "ctrl+x", tapKey: "s", leaf: true} }
+          MenuBtn { b: {id: "st-help", label: (L ?? "ru") == "en" ? "Help" : (L ?? "ru") == "es" ? "Ayuda" : (L ?? "ru") == "zh" ? "帮助" : (L ?? "ru") == "hi" ? "मदद" : (L ?? "ru") == "ar" ? "مساعدة" : (L ?? "ru") == "pt" ? "Ajuda" : (L ?? "ru") == "de" ? "Hilfe" : (L ?? "ru") == "fr" ? "Aide" : "Справка", palette: "Help", leaf: true} }
         }
       }
 
@@ -684,33 +751,14 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "esc-vcs", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "v-diff", label: "diff", palette: "diff", leaf: true} }
-          MenuBtn { b: {id: "v-status", label: "git status", text: "git status\n", leaf: true} }
-          MenuBtn { b: {id: "v-lg", label: "lazygit", text: "lazygit\n", leaf: true} }
+          MenuBtn { b: {id: "v-diff", label: (L ?? "ru") == "en" ? "Open diff viewer" : (L ?? "ru") == "es" ? "Abrir visor de diff" : (L ?? "ru") == "zh" ? "打开差异查看器" : (L ?? "ru") == "hi" ? "डिफ व्यूअर खोलें" : (L ?? "ru") == "ar" ? "فتح عارض الفروقات" : (L ?? "ru") == "pt" ? "Abrir visor de diff" : (L ?? "ru") == "de" ? "Diff-Ansicht öffnen" : (L ?? "ru") == "fr" ? "Ouvrir le diff" : "Просмотр различий (diff)", palette: "Open diff viewer", leaf: true} }
+          MenuBtn { b: {id: "v-status", label: (L ?? "ru") == "en" ? "git status" : (L ?? "ru") == "es" ? "git status" : (L ?? "ru") == "zh" ? "git status" : (L ?? "ru") == "hi" ? "git status" : (L ?? "ru") == "ar" ? "git status" : (L ?? "ru") == "pt" ? "git status" : (L ?? "ru") == "de" ? "git status" : (L ?? "ru") == "fr" ? "git status" : "git status", text: "git status\n", leaf: true} }
+          MenuBtn { b: {id: "v-lg", label: (L ?? "ru") == "en" ? "lazygit" : (L ?? "ru") == "es" ? "lazygit" : (L ?? "ru") == "zh" ? "lazygit" : (L ?? "ru") == "hi" ? "lazygit" : (L ?? "ru") == "ar" ? "lazygit" : (L ?? "ru") == "pt" ? "lazygit" : (L ?? "ru") == "de" ? "lazygit" : (L ?? "ru") == "fr" ? "lazygit" : "lazygit", text: "lazygit\n", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "v-gdiff", label: "git diff", text: "git diff\n", leaf: true} }
-          MenuBtn { b: {id: "v-add", label: "git add .", text: "git add .", leaf: false} }
-          MenuBtn { b: {id: "v-commit", label: "git commit", text: "git commit -m '", leaf: false} }
-        }
-      }
-
-      if screen == "system" {
-        Row { height: 40; gap: 0
-          MenuBtnFixed { b: {id: "back-system", label: "<=", width: 48, go: "back", parent: "main"} }
-          Box { weight: 1; fill: height; padding: 3; Box { fill: true; align: center; radius: 8 * corners; Text { text: (L ?? "ru") == "en" ? "System" : (L ?? "ru") == "es" ? "Sistema" : (L ?? "ru") == "zh" ? "系统" : (L ?? "ru") == "hi" ? "सिस्टम" : (L ?? "ru") == "ar" ? "النظام" : (L ?? "ru") == "pt" ? "Sistema" : (L ?? "ru") == "de" ? "System" : (L ?? "ru") == "fr" ? "Système" : "Система"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground } } }
-          MenuBtnFixed { b: {id: "fwd-system", label: "=>", width: 48, dim: true, muted: true} }
-          MenuBtnFixed { b: {id: "esc-system", label: "esc", width: 52, go: "root"} }
-        }
-        Row { height: 40; gap: 0
-          MenuBtn { b: {id: "sy-cmd", label: (L ?? "ru") == "en" ? "Commands" : (L ?? "ru") == "es" ? "Comandos" : (L ?? "ru") == "zh" ? "命令" : (L ?? "ru") == "hi" ? "कमांड" : (L ?? "ru") == "ar" ? "الأوامر" : (L ?? "ru") == "pt" ? "Comandos" : (L ?? "ru") == "de" ? "Befehle" : (L ?? "ru") == "fr" ? "Commandes" : "команды", key: "ctrl+p", leaf: true} }
-          MenuBtn { b: {id: "sy-status", label: (L ?? "ru") == "en" ? "Status" : (L ?? "ru") == "es" ? "Estado" : (L ?? "ru") == "zh" ? "状态" : (L ?? "ru") == "hi" ? "स्थिति" : (L ?? "ru") == "ar" ? "الحالة" : (L ?? "ru") == "pt" ? "Status" : (L ?? "ru") == "de" ? "Status" : (L ?? "ru") == "fr" ? "Statut" : "статус", key: "ctrl+x", tapKey: "s", leaf: true} }
-          MenuBtn { b: {id: "sy-reload", label: (L ?? "ru") == "en" ? "Reload" : (L ?? "ru") == "es" ? "Recargar" : (L ?? "ru") == "zh" ? "重载" : (L ?? "ru") == "hi" ? "रीलोड" : (L ?? "ru") == "ar" ? "إعادة تحميل" : (L ?? "ru") == "pt" ? "Recarregar" : (L ?? "ru") == "de" ? "Neu laden" : (L ?? "ru") == "fr" ? "Recharger" : "перезагруз.", palette: "reload", leaf: true} }
-        }
-        Row { height: 40; gap: 0
-          MenuBtn { b: {id: "sy-restart", label: "restart svc", palette: "restart", leaf: true} }
-          MenuBtn { b: {id: "sy-docs", label: "доки", palette: "docs", leaf: true} }
-          MenuBtn { b: {id: "sy-help", label: "help", palette: "help", leaf: true} }
+          MenuBtn { b: {id: "v-gdiff", label: (L ?? "ru") == "en" ? "git diff" : (L ?? "ru") == "es" ? "git diff" : (L ?? "ru") == "zh" ? "git diff" : (L ?? "ru") == "hi" ? "git diff" : (L ?? "ru") == "ar" ? "git diff" : (L ?? "ru") == "pt" ? "git diff" : (L ?? "ru") == "de" ? "git diff" : (L ?? "ru") == "fr" ? "git diff" : "git diff", text: "git diff\n", leaf: true} }
+          MenuBtn { b: {id: "v-add", label: (L ?? "ru") == "en" ? "git add ." : (L ?? "ru") == "es" ? "git add ." : (L ?? "ru") == "zh" ? "git add ." : (L ?? "ru") == "hi" ? "git add ." : (L ?? "ru") == "ar" ? "git add ." : (L ?? "ru") == "pt" ? "git add ." : (L ?? "ru") == "de" ? "git add ." : (L ?? "ru") == "fr" ? "git add ." : "git add .", text: "git add .", leaf: false} }
+          MenuBtn { b: {id: "v-commit", label: (L ?? "ru") == "en" ? "git commit" : (L ?? "ru") == "es" ? "git commit" : (L ?? "ru") == "zh" ? "git commit" : (L ?? "ru") == "hi" ? "git commit" : (L ?? "ru") == "ar" ? "git commit" : (L ?? "ru") == "pt" ? "git commit" : (L ?? "ru") == "de" ? "git commit" : (L ?? "ru") == "fr" ? "git commit" : "git commit", text: "git commit -m '", leaf: false} }
         }
       }
 
@@ -722,9 +770,9 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "esc-int", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "i-mcp", label: "MCP", palette: "mcp", leaf: true} }
-          MenuBtn { b: {id: "i-provider", label: (L ?? "ru") == "en" ? "Provider" : (L ?? "ru") == "es" ? "Proveedor" : (L ?? "ru") == "zh" ? "提供商" : (L ?? "ru") == "hi" ? "प्रदाता" : (L ?? "ru") == "ar" ? "المزود" : (L ?? "ru") == "pt" ? "Provedor" : (L ?? "ru") == "de" ? "Anbieter" : (L ?? "ru") == "fr" ? "Fournisseur" : "провайдер", palette: "provider", leaf: true} }
-          MenuBtn { b: {id: "i-plugins", label: (L ?? "ru") == "en" ? "Plugins" : (L ?? "ru") == "es" ? "Plugins" : (L ?? "ru") == "zh" ? "插件" : (L ?? "ru") == "hi" ? "प्लगइन्स" : (L ?? "ru") == "ar" ? "الإضافات" : (L ?? "ru") == "pt" ? "Plugins" : (L ?? "ru") == "de" ? "Plugins" : (L ?? "ru") == "fr" ? "Plugins" : "плагины", palette: "plugin", leaf: true} }
+          MenuBtn { b: {id: "i-connect", label: (L ?? "ru") == "en" ? "Connect integration" : (L ?? "ru") == "es" ? "Conectar integración" : (L ?? "ru") == "zh" ? "连接集成" : (L ?? "ru") == "hi" ? "इंटीग्रेशन जोड़ें" : (L ?? "ru") == "ar" ? "ربط التكامل" : (L ?? "ru") == "pt" ? "Conectar integração" : (L ?? "ru") == "de" ? "Integration verbinden" : (L ?? "ru") == "fr" ? "Connecter l'intégration" : "Подключить интеграцию", palette: "Connect an integration", leaf: true} }
+          MenuBtn { b: {id: "i-mcp", label: (L ?? "ru") == "en" ? "MCP servers" : (L ?? "ru") == "es" ? "Servidores MCP" : (L ?? "ru") == "zh" ? "MCP服务器" : (L ?? "ru") == "hi" ? "MCP सर्वर" : (L ?? "ru") == "ar" ? "خوادم MCP" : (L ?? "ru") == "pt" ? "Servidores MCP" : (L ?? "ru") == "de" ? "MCP-Server" : (L ?? "ru") == "fr" ? "Serveurs MCP" : "Серверы MCP", palette: "MCP servers", leaf: true} }
+          MenuBtn { b: {id: "i-plugins", label: (L ?? "ru") == "en" ? "Plugins" : (L ?? "ru") == "es" ? "Plugins" : (L ?? "ru") == "zh" ? "插件" : (L ?? "ru") == "hi" ? "प्लगइन्स" : (L ?? "ru") == "ar" ? "الإضافات" : (L ?? "ru") == "pt" ? "Plugins" : (L ?? "ru") == "de" ? "Plugins" : (L ?? "ru") == "fr" ? "Plugins" : "Плагины", palette: "Plugins", leaf: true} }
         }
       }
 
