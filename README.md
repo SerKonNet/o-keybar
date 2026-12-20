@@ -12,11 +12,25 @@ Custom OpenCode keybar for [omalauncher](https://github.com/SimonSchubert/omalau
 
 ## Возможности
 
-- Верхние ряды: навигация (стрелки/home/end/pgup/pgdn), `ctr/alt` (latch), `!` shell, фото, backup/restore снимка текущего проекта.
+- Верхние ряды: навигация (стрелки/home/end/pgup/pgdn), `ctr/alt` (latch), чекпоинт (вставляет инструкцию агенту записать чекпоинт в `LOG.md`/`PROJECT.md`), фото, backup/restore снимка текущего проекта.
 - Нижний ряд: `ADB` (wireless ADB toggle), текущий проект, агент (plan/build), чаты, отправка.
 - Меню `☰`: Частые + категории (Сессия/Агент/Запрос/Настройки/VCS/Система/Интеграция/Проекты). В основном повторяет команды `ctrl+p`, плюс доработки (Проекты, Язык, снимки проекта).
 - `Справка | Язык` в меню: язык интерфейса (9 языков) + локальная справка на выбранном языке.
 - Язык и текущий проект сохраняются в `~/.config/omalauncher/`.
+
+## Скриншоты (EN)
+
+| Root bar | Frequent | Main menu |
+|---|---|---|
+| ![Root bar](screenshots/01-rootbar-en.png) | ![Frequent](screenshots/02-menu-frequent-en.png) | ![Main menu](screenshots/03-menu-main-p1-en.png) |
+
+| Session (1/2) | Session (2/2) | Agent |
+|---|---|---|
+| ![Session 1](screenshots/04-menu-session-p1-en.png) | ![Session 2](screenshots/05-menu-session-p2-en.png) | ![Agent](screenshots/06-menu-agent-en.png) |
+
+| Projects | Settings |
+|---|---|
+| ![Projects](screenshots/07-menu-projects-en.png) | ![Settings](screenshots/08-menu-settings-en.png) |
 
 ## Установка
 

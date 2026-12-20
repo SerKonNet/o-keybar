@@ -3,13 +3,14 @@ keybar "terminal key bar" {
   // yours to change: ask your agent to edit them. .stock-keybar.owl next to it is this file as the launcher ships it, kept
   // up to date: compare the two to see what changed in a newer launcher. If this file is gone or doesn't compile, the
   // stock keys show instead.
-  meta { description: "OpenCode keybar: terminal keys + OpenCode menu (sessions/agent/projects) with 9-language UI"; version: "2.0"; license: "MIT"; category: "system"; owl: 23 }
+  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, the arrows, copy, paste and photos"; version: "1.8"; license: "MIT"; category: "system"; owl: 23 }
   // The launcher's chevron; currentColor takes the tint.
   asset chevron = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxNS40MUwxMiwxMC44M2w0LjU5LDQuNThMMTgsMTRsLTYsLTYgLTYsNnoiLz48L3N2Zz4="
   // Material Design Icons for menu / navigation actions.
   asset menuIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMyw2SDIxVjhIM1Y2TTMsMTFIMjFWMTNIM1YxMU0zLDE2SDIxVjE4SDNWMTZaIi8+PC9zdmc+"
   asset historyIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTMsM0E5LDkgMCAwLDAgNCwxMkgxTDQuODksMTUuODlMNC45NiwxNi4wM0w5LDEySDZBNyw3IDAgMCwxIDEzLDVBNyw3IDAgMCwxIDIwLDEyQTcsNyAwIDAsMSAxMywxOUMxMS4wNywxOSA5LjMyLDE4LjIxIDguMDYsMTYuOTRMNi42NCwxOC4zNkM4LjI3LDIwIDEwLjUsMjEgMTMsMjFBOSw5IDAgMCwwIDIyLDEyQTksOSAwIDAsMCAxMywzTTEyLDhWMTNMMTYuMjgsMTUuNTRMMTcsMTQuMzNMMTMuNSwxMi4yNVY4SDEyWiIvPjwvc3ZnPg=="
   asset consoleIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMjAsMTlWN0g0VjE5SDIwTTIwLDNBMiwyIDAgMCwxIDIyLDVWMTlBMiwyIDAgMCwxIDIwLDIxSDRBMiwyIDAgMCwxIDIsMTlWNUMyLDMuODkgMi45LDMgNCwzSDIwTTEzLDE3VjE1SDE4VjE3SDEzTTkuNTgsMTNMNS41Nyw5SDguNEwxMS43LDEyLjNDMTIuMDksMTIuNjkgMTIuMDksMTMuMzMgMTEuNywxMy43Mkw4LjQyLDE3SDUuNTlMOS41OCwxM1oiLz48L3N2Zz4="
+  asset checkpointIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTcsM0EyLDIgMCAwLDEgMTksNVYyMUwxMiwxOEw1LDIxVjVDNSwzLjg5IDUuOSwzIDcsM0gxN00xMSwxNEwxNy4yNSw3Ljc2TDE1Ljg0LDYuMzRMMTEsMTEuMThMOC40MSw4LjU5TDcsMTBMMTEsMTRaIi8+PC9zdmc+"
   asset promptIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTQsMkg2QTIsMiAwIDAsMCA0LDRWMjBBMiwyIDAgMCwwIDYsMjJIMThBMiwyIDAgMCwwIDIwLDIwVjhMMTQsMk0xOCwyMEg2VjRIMTNWOUgxOFYyME04LDEySDE2VjE0SDhWMTJNOCwxNkgxM1YxOEg4VjE2WiIvPjwvc3ZnPg=="
   asset backupIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNOSwxNlYxMEg1TDEyLDNMMTksMTBIMTVWMTZIOU01LDIwVjE4SDE5VjIwSDVaIi8+PC9zdmc+"
   asset restoreIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNSwyMEgxOVYxOEg1TTE5LDlIMTVWM0g5VjlINUwxMiwxNkwxOSw5WiIvPjwvc3ZnPg=="
@@ -24,7 +25,7 @@ keybar "terminal key bar" {
   // Current OpenCode agent mode (plan/build), toggled locally by the keybar button.
   source agentMode = cmd("cat ~/.config/omalauncher/agent-mode.txt 2>/dev/null || printf 'build'") every 2s optional
   // Wireless ADB status ("connected ..." / "disconnected"), polled via adb-toggle.
-  source adbOn = cmd("adb-toggle status 2>/dev/null || printf 'disconnected'") every 10s optional
+  source adbOn = cmd("bash /root/bin/adb-toggle status 2>/dev/null || printf 'disconnected'") every 10s optional
   // Current prompt name for the prompts button.
   source promptName = cmd("cat ~/.config/omalauncher/prompts/last.txt 2>/dev/null || printf 'промты'") every 30s optional
   // Flash indicators for backup/restore buttons (1 for ~2-3s after action).
@@ -34,22 +35,22 @@ keybar "terminal key bar" {
   // UI language (ru/en/es/zh/hi/ar/pt/de/fr), persisted.
   source L = cmd("cat ~/.config/omalauncher/keybar-lang.txt 2>/dev/null || printf 'ru'") every 1s optional
   // Project name slots for native project picker.
-  source proj1 = cmd("project-backup list-name 1 2>/dev/null || true") every 30s optional
-  source proj2 = cmd("project-backup list-name 2 2>/dev/null || true") every 30s optional
-  source proj3 = cmd("project-backup list-name 3 2>/dev/null || true") every 30s optional
-  source proj4 = cmd("project-backup list-name 4 2>/dev/null || true") every 30s optional
-  source proj5 = cmd("project-backup list-name 5 2>/dev/null || true") every 30s optional
-  source proj6 = cmd("project-backup list-name 6 2>/dev/null || true") every 30s optional
-  source proj7 = cmd("project-backup list-name 7 2>/dev/null || true") every 30s optional
-  source proj8 = cmd("project-backup list-name 8 2>/dev/null || true") every 30s optional
-  source proj9 = cmd("project-backup list-name 9 2>/dev/null || true") every 30s optional
+  source proj1 = cmd("/root/bin/project-backup list-name 1 2>/dev/null || true") every 30s optional
+  source proj2 = cmd("/root/bin/project-backup list-name 2 2>/dev/null || true") every 30s optional
+  source proj3 = cmd("/root/bin/project-backup list-name 3 2>/dev/null || true") every 30s optional
+  source proj4 = cmd("/root/bin/project-backup list-name 4 2>/dev/null || true") every 30s optional
+  source proj5 = cmd("/root/bin/project-backup list-name 5 2>/dev/null || true") every 30s optional
+  source proj6 = cmd("/root/bin/project-backup list-name 6 2>/dev/null || true") every 30s optional
+  source proj7 = cmd("/root/bin/project-backup list-name 7 2>/dev/null || true") every 30s optional
+  source proj8 = cmd("/root/bin/project-backup list-name 8 2>/dev/null || true") every 30s optional
+  source proj9 = cmd("/root/bin/project-backup list-name 9 2>/dev/null || true") every 30s optional
   // The key under the finger, drawn pressed.
   state down = ""
   // Menu navigation: root = normal bar; main/oc/chats/proj = menu screens.
   state screen = "root"
   state menuPage = 0
 
-  // Root rows (normal keybar). Row 1: menu entry + recent/projects + nav + prompts. Row 2: modifiers/arrows + @ + shell + photos.
+  // Root rows (normal keybar). Row 1: menu entry + recent/projects + nav + prompts. Row 2: modifiers/arrows + checkpoint + photos.
   let two = [
     [
       {label: "☰", at: 0, action: "menu", icon: menuIcon},
@@ -59,18 +60,18 @@ keybar "terminal key bar" {
       {label: "up", at: 10, key: "up", repeats: true, arrow: 0},
       {label: "end", at: 8, key: "end"},
       {label: "pgu", at: 13, key: "pgup", repeats: true},
-      {label: "backup", at: 15, runCmd: "project-backup save && date +%s > ~/.config/omalauncher/backup-flash.ts", icon: restoreIcon},
+      {label: "backup", at: 15, runCmd: "/root/bin/project-backup save && date +%s > ~/.config/omalauncher/backup-flash.ts", icon: restoreIcon},
       {label: "esc", at: 6, key: "esc"}
     ],
     [
       {label: "ctr", at: 2, latch: "ctrl"},
       {label: "alt", at: 3, latch: "alt"},
-      {label: "!", at: 4, text: "!", icon: consoleIcon},
+      {label: "checkpoint", at: 4, text: "Сделай чекпоинт по текущей задаче: обнови LOG.md (2-3 строки: дата, что сделано, файлы/результат, что дальше) и обнови PROJECT.md (состояние/решения).", icon: checkpointIcon},
       {label: "left", at: 9, key: "left", repeats: true, arrow: -90},
       {label: "down", at: 11, key: "down", repeats: true, arrow: 180},
       {label: "right", at: 12, key: "right", repeats: true, arrow: 90},
       {label: "pgd", at: 14, key: "pgdn", repeats: true},
-      {label: "restore", at: 16, runCmd: "project-backup restore && date +%s > ~/.config/omalauncher/restore-flash.ts", icon: backupIcon},
+      {label: "restore", at: 16, runCmd: "/root/bin/project-backup restore && date +%s > ~/.config/omalauncher/restore-flash.ts", icon: backupIcon},
       {label: (L ?? "ru") == "en" ? "photos" : (L ?? "ru") == "es" ? "fotos" : (L ?? "ru") == "zh" ? "照片" : (L ?? "ru") == "hi" ? "फ़ोटो" : (L ?? "ru") == "ar" ? "صور" : (L ?? "ru") == "pt" ? "fotos" : (L ?? "ru") == "de" ? "Fotos" : (L ?? "ru") == "fr" ? "photos" : "фото", at: 17, images: true, icon: photo}
     ]
   ]
@@ -211,7 +212,7 @@ keybar "terminal key bar" {
         if b.icon != null {
           Image { src: b.icon; size: 20; tint: down == b.id ? background : foreground; label: b.label }
         } else {
-          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 14; maxLines: 1; align: center; color: down == b.id ? background : foreground }
+          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 14; maxLines: b.maxLines ?? 1; align: center; color: down == b.id ? background : foreground }
         }
       }
     }
@@ -271,7 +272,7 @@ keybar "terminal key bar" {
         if b.icon != null {
           Image { src: b.icon; size: 20; tint: down == b.id ? background : foreground; label: b.label }
         } else {
-          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 14; maxLines: 1; align: center; color: down == b.id ? background : foreground }
+          Text { text: b.label; font: mono; fontSize: b.fontSize ?? 14; maxLines: b.maxLines ?? 1; align: center; color: down == b.id ? background : foreground }
         }
       }
     }
@@ -297,7 +298,7 @@ keybar "terminal key bar" {
         onRelease: down = ""
         onTap: {
           if name != "" {
-            run("project-backup set ${sh(name)}")
+            run("/root/bin/project-backup set ${name}")
             screen = "root"
             menuPage = 0
           }
@@ -325,7 +326,7 @@ keybar "terminal key bar" {
         }
         onRelease: down = ""
         onTap: {
-          run("printf '%s' ${sh(code)} > ~/.config/omalauncher/keybar-lang.txt")
+          run("printf '%s' '" + code + "' > ~/.config/omalauncher/keybar-lang.txt")
           screen = "root"
           menuPage = 0
         }
@@ -384,7 +385,7 @@ keybar "terminal key bar" {
               onPress: {
                 down = "adb"
                 haptic("light")
-                run("adb-toggle toggle")
+                run("bash /root/bin/adb-toggle toggle")
               }
               onRelease: down = ""
               Text { text: "ADB"; font: mono; fontSize: 14; maxLines: 1; align: center; color: down == "adb" ? background : foreground }
@@ -425,7 +426,7 @@ keybar "terminal key bar" {
               onPress: {
                 down = "agent"
                 haptic("light")
-                run("toggle-agent-mode")
+                run("bash /root/.config/omalauncher/toggle-agent-mode.sh")
                 pressKey("shift+tab")
               }
               onRelease: down = ""
@@ -488,14 +489,14 @@ keybar "terminal key bar" {
           MenuBtn { b: {id: "fq-redo", label: (L ?? "ru") == "en" ? "Redo" : (L ?? "ru") == "es" ? "Rehacer" : (L ?? "ru") == "zh" ? "重做" : (L ?? "ru") == "hi" ? "फिर करें" : (L ?? "ru") == "ar" ? "إعادة" : (L ?? "ru") == "pt" ? "Refazer" : (L ?? "ru") == "de" ? "Wiederholen" : (L ?? "ru") == "fr" ? "Rétablir" : "повтор", key: "ctrl+x", tapKey: "r", leaf: true} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "fq-compact", label: (L ?? "ru") == "en" ? "Compact" : (L ?? "ru") == "es" ? "Compactar" : (L ?? "ru") == "zh" ? "压缩" : (L ?? "ru") == "hi" ? "संक्षिप्त" : (L ?? "ru") == "ar" ? "ضغط" : (L ?? "ru") == "pt" ? "Compactar" : (L ?? "ru") == "de" ? "Kompakt" : (L ?? "ru") == "fr" ? "Compacter" : "сжать", key: "ctrl+x", tapKey: "c", leaf: true} }
+          MenuBtn { b: {id: "fq-compact", label: (L ?? "ru") == "en" ? "Compact" : (L ?? "ru") == "es" ? "Compactar" : (L ?? "ru") == "zh" ? "压缩" : (L ?? "ru") == "hi" ? "संक्षिप्त" : (L ?? "ru") == "ar" ? "ضغط" : (L ?? "ru") == "pt" ? "Compactar" : (L ?? "ru") == "de" ? "Kompakt" : (L ?? "ru") == "fr" ? "Compacter" : "сжать диалог", key: "ctrl+x", tapKey: "c", leaf: true} }
           MenuBtn { b: {id: "fq-model", label: (L ?? "ru") == "en" ? "Model" : (L ?? "ru") == "es" ? "Modelo" : (L ?? "ru") == "zh" ? "模型" : (L ?? "ru") == "hi" ? "मॉडल" : (L ?? "ru") == "ar" ? "النموذج" : (L ?? "ru") == "pt" ? "Modelo" : (L ?? "ru") == "de" ? "Modell" : (L ?? "ru") == "fr" ? "Modèle" : "модель", key: "ctrl+x", tapKey: "m", leaf: true} }
           MenuBtn { b: {id: "fq-palette", label: (L ?? "ru") == "en" ? "Commands" : (L ?? "ru") == "es" ? "Comandos" : (L ?? "ru") == "zh" ? "命令" : (L ?? "ru") == "hi" ? "कमांड" : (L ?? "ru") == "ar" ? "الأوامر" : (L ?? "ru") == "pt" ? "Comandos" : (L ?? "ru") == "de" ? "Befehle" : (L ?? "ru") == "fr" ? "Commandes" : "команды", key: "ctrl+p", leaf: true} }
         }
         Row { height: 40; gap: 0
           MenuBtn { b: {id: "fq-variant", label: (L ?? "ru") == "en" ? "Variant" : (L ?? "ru") == "es" ? "Variante" : (L ?? "ru") == "zh" ? "变体" : (L ?? "ru") == "hi" ? "वेरिएंट" : (L ?? "ru") == "ar" ? "البديل" : (L ?? "ru") == "pt" ? "Variante" : (L ?? "ru") == "de" ? "Variante" : (L ?? "ru") == "fr" ? "Variante" : "вариант", key: "ctrl+t", leaf: true} }
           MenuBtn { b: {id: "fq-prompt", label: (L ?? "ru") == "en" ? "Prompts" : (L ?? "ru") == "es" ? "Prompts" : (L ?? "ru") == "zh" ? "提示词" : (L ?? "ru") == "hi" ? "प्रॉम्प्ट" : (L ?? "ru") == "ar" ? "الموجهات" : (L ?? "ru") == "pt" ? "Prompts" : (L ?? "ru") == "de" ? "Prompts" : (L ?? "ru") == "fr" ? "Prompts" : "промты", text: "/promt ", leaf: true} }
-          MenuBtn { b: {id: "fq-agents", label: (L ?? "ru") == "en" ? "Agents" : (L ?? "ru") == "es" ? "Agentes" : (L ?? "ru") == "zh" ? "代理们" : (L ?? "ru") == "hi" ? "एजेंट्स" : (L ?? "ru") == "ar" ? "الوكلاء" : (L ?? "ru") == "pt" ? "Agentes" : (L ?? "ru") == "de" ? "Agenten" : (L ?? "ru") == "fr" ? "Agents" : "агенты", key: "ctrl+x", tapKey: "a", leaf: true} }
+          MenuBtn { b: {id: "fq-editor", label: (L ?? "ru") == "en" ? "Editor" : (L ?? "ru") == "es" ? "Editor" : (L ?? "ru") == "zh" ? "编辑器" : (L ?? "ru") == "hi" ? "एडिटर" : (L ?? "ru") == "ar" ? "المحرر" : (L ?? "ru") == "pt" ? "Editor" : (L ?? "ru") == "de" ? "Editor" : (L ?? "ru") == "fr" ? "Éditeur" : "редактор", key: "ctrl+x", tapKey: "e", leaf: true} }
         }
       }
 
@@ -532,7 +533,7 @@ keybar "terminal key bar" {
                 onPress: {
                   down = "m-help"
                   haptic("light")
-                  run("l=$(cat ~/.config/omalauncher/keybar-lang.txt 2>/dev/null || printf ru); [ -f ~/.config/omalauncher/o-keybar/docs/help-$l.md ] || l=ru; omarchy-edit ~/.config/omalauncher/o-keybar/docs/help-$l.md")
+                  run("l=$(cat ~/.config/omalauncher/keybar-lang.txt 2>/dev/null || printf ru); [ -f /root/projects/opencod_keybar/docs/help-$l.md ] || l=ru; omarchy-edit /root/projects/opencod_keybar/docs/help-$l.md")
                   screen = "root"
                   menuPage = 0
                 }
@@ -580,7 +581,7 @@ keybar "terminal key bar" {
         Row { height: 40; gap: 0
           MenuBtn { b: {id: "s-undo", label: (L ?? "ru") == "en" ? "Undo" : (L ?? "ru") == "es" ? "Deshacer" : (L ?? "ru") == "zh" ? "撤销" : (L ?? "ru") == "hi" ? "पूर्ववत" : (L ?? "ru") == "ar" ? "تراجع" : (L ?? "ru") == "pt" ? "Desfazer" : (L ?? "ru") == "de" ? "Rückgängig" : (L ?? "ru") == "fr" ? "Annuler" : "отмена", key: "ctrl+x", tapKey: "u", leaf: true} }
           MenuBtn { b: {id: "s-redo", label: (L ?? "ru") == "en" ? "Redo" : (L ?? "ru") == "es" ? "Rehacer" : (L ?? "ru") == "zh" ? "重做" : (L ?? "ru") == "hi" ? "फिर करें" : (L ?? "ru") == "ar" ? "إعادة" : (L ?? "ru") == "pt" ? "Refazer" : (L ?? "ru") == "de" ? "Wiederholen" : (L ?? "ru") == "fr" ? "Rétablir" : "повтор", key: "ctrl+x", tapKey: "r", leaf: true} }
-          MenuBtn { b: {id: "s-compact", label: (L ?? "ru") == "en" ? "Compact" : (L ?? "ru") == "es" ? "Compactar" : (L ?? "ru") == "zh" ? "压缩" : (L ?? "ru") == "hi" ? "संक्षिप्त" : (L ?? "ru") == "ar" ? "ضغط" : (L ?? "ru") == "pt" ? "Compactar" : (L ?? "ru") == "de" ? "Kompakt" : (L ?? "ru") == "fr" ? "Compacter" : "сжать", key: "ctrl+x", tapKey: "c", leaf: true} }
+          MenuBtn { b: {id: "s-compact", label: (L ?? "ru") == "en" ? "Compact" : (L ?? "ru") == "es" ? "Compactar" : (L ?? "ru") == "zh" ? "压缩" : (L ?? "ru") == "hi" ? "संक्षिप्त" : (L ?? "ru") == "ar" ? "ضغط" : (L ?? "ru") == "pt" ? "Compactar" : (L ?? "ru") == "de" ? "Kompakt" : (L ?? "ru") == "fr" ? "Compacter" : "сжать диалог", key: "ctrl+x", tapKey: "c", leaf: true} }
         }
         Row { height: 40; gap: 0
           MenuBtn { b: {id: "s-rename", label: (L ?? "ru") == "en" ? "Rename" : (L ?? "ru") == "es" ? "Renombrar" : (L ?? "ru") == "zh" ? "重命名" : (L ?? "ru") == "hi" ? "नाम बदलें" : (L ?? "ru") == "ar" ? "إعادة تسمية" : (L ?? "ru") == "pt" ? "Renomear" : (L ?? "ru") == "de" ? "Umbenennen" : (L ?? "ru") == "fr" ? "Renommer" : "переимен.", key: "ctrl+r", leaf: true} }
@@ -767,14 +768,14 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "esc-proj", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
+          MenuBtn { b: {id: "pr-active", label: (L ?? "ru") == "en" ? "Active" : (L ?? "ru") == "es" ? "Activo" : (L ?? "ru") == "zh" ? "活跃" : (L ?? "ru") == "hi" ? "सक्रिय" : (L ?? "ru") == "ar" ? "نشط" : (L ?? "ru") == "pt" ? "Ativo" : (L ?? "ru") == "de" ? "Aktiv" : (L ?? "ru") == "fr" ? "Actif" : "активный", go: "proj_pick"} }
           MenuBtn { b: {id: "pr-new", label: (L ?? "ru") == "en" ? "New" : (L ?? "ru") == "es" ? "Nuevo" : (L ?? "ru") == "zh" ? "新建" : (L ?? "ru") == "hi" ? "नया" : (L ?? "ru") == "ar" ? "جديد" : (L ?? "ru") == "pt" ? "Novo" : (L ?? "ru") == "de" ? "Neu" : (L ?? "ru") == "fr" ? "Nouveau" : "новый", text: "newproj ", leaf: false} }
-          MenuBtn { b: {id: "pr-current", label: (L ?? "ru") == "en" ? "Current" : (L ?? "ru") == "es" ? "Actual" : (L ?? "ru") == "zh" ? "当前" : (L ?? "ru") == "hi" ? "वर्तमान" : (L ?? "ru") == "ar" ? "الحالي" : (L ?? "ru") == "pt" ? "Atual" : (L ?? "ru") == "de" ? "Aktuell" : (L ?? "ru") == "fr" ? "Actuel" : "текущий", go: "proj_pick"} }
           MenuBtn { b: {id: "pr-rename", label: (L ?? "ru") == "en" ? "Rename" : (L ?? "ru") == "es" ? "Renombrar" : (L ?? "ru") == "zh" ? "重命名" : (L ?? "ru") == "hi" ? "नाम बदलें" : (L ?? "ru") == "ar" ? "إعادة تسمية" : (L ?? "ru") == "pt" ? "Renomear" : (L ?? "ru") == "de" ? "Umbenennen" : (L ?? "ru") == "fr" ? "Renommer" : "переимен.", text: "project-backup rename ", leaf: false} }
         }
         Row { height: 40; gap: 0
           MenuBtn { b: {id: "pr-delete", label: (L ?? "ru") == "en" ? "Delete" : (L ?? "ru") == "es" ? "Eliminar" : (L ?? "ru") == "zh" ? "删除" : (L ?? "ru") == "hi" ? "हटाएं" : (L ?? "ru") == "ar" ? "حذف" : (L ?? "ru") == "pt" ? "Excluir" : (L ?? "ru") == "de" ? "Löschen" : (L ?? "ru") == "fr" ? "Supprimer" : "удалить", go: "proj_delete"} }
-          MenuBtn { b: {id: "pr-save", label: (L ?? "ru") == "en" ? "Save" : (L ?? "ru") == "es" ? "Guardar" : (L ?? "ru") == "zh" ? "保存" : (L ?? "ru") == "hi" ? "सहेजें" : (L ?? "ru") == "ar" ? "حفظ" : (L ?? "ru") == "pt" ? "Salvar" : (L ?? "ru") == "de" ? "Speichern" : (L ?? "ru") == "fr" ? "Sauver" : "сохранить", runCmd: "project-backup save && date +%s > ~/.config/omalauncher/backup-flash.ts", leaf: true} }
-          MenuBtn { b: {id: "pr-restore", label: (L ?? "ru") == "en" ? "Load" : (L ?? "ru") == "es" ? "Cargar" : (L ?? "ru") == "zh" ? "加载" : (L ?? "ru") == "hi" ? "लोड" : (L ?? "ru") == "ar" ? "تحميل" : (L ?? "ru") == "pt" ? "Carregar" : (L ?? "ru") == "de" ? "Laden" : (L ?? "ru") == "fr" ? "Charger" : "загрузить", runCmd: "project-backup restore && date +%s > ~/.config/omalauncher/restore-flash.ts", leaf: true} }
+          MenuBtn { b: {id: "pr-save", label: (L ?? "ru") == "en" ? "Save" : (L ?? "ru") == "es" ? "Guardar" : (L ?? "ru") == "zh" ? "保存" : (L ?? "ru") == "hi" ? "सहेजें" : (L ?? "ru") == "ar" ? "حفظ" : (L ?? "ru") == "pt" ? "Salvar" : (L ?? "ru") == "de" ? "Speichern" : (L ?? "ru") == "fr" ? "Sauver" : "сохранить", runCmd: "/root/bin/project-backup save && date +%s > ~/.config/omalauncher/backup-flash.ts", leaf: true} }
+          MenuBtn { b: {id: "pr-restore", label: (L ?? "ru") == "en" ? "Load" : (L ?? "ru") == "es" ? "Cargar" : (L ?? "ru") == "zh" ? "加载" : (L ?? "ru") == "hi" ? "लोड" : (L ?? "ru") == "ar" ? "تحميل" : (L ?? "ru") == "pt" ? "Carregar" : (L ?? "ru") == "de" ? "Laden" : (L ?? "ru") == "fr" ? "Charger" : "загрузить", runCmd: "/root/bin/project-backup restore && date +%s > ~/.config/omalauncher/restore-flash.ts", leaf: true} }
         }
         Row { height: 40; gap: 0
           MenuBtn { b: {id: "pr-list", label: "proj", text: "proj\n", leaf: true} }
@@ -788,7 +789,7 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "back-pick", label: "<=", width: 48, go: "back", parent: "proj"} }
           Box { weight: 1; fill: height; padding: 3
             Box { fill: true; align: center; radius: 8 * corners
-              Text { text: (L ?? "ru") == "en" ? "Current project" : (L ?? "ru") == "es" ? "Proyecto actual" : (L ?? "ru") == "zh" ? "当前项目" : (L ?? "ru") == "hi" ? "वर्तमान प्रोजेक्ट" : (L ?? "ru") == "ar" ? "المشروع الحالي" : (L ?? "ru") == "pt" ? "Projeto atual" : (L ?? "ru") == "de" ? "Aktuelles Projekt" : (L ?? "ru") == "fr" ? "Projet actuel" : "Текущий проект"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground }
+              Text { text: (L ?? "ru") == "en" ? "Active project" : (L ?? "ru") == "es" ? "Proyecto activo" : (L ?? "ru") == "zh" ? "活跃项目" : (L ?? "ru") == "hi" ? "सक्रिय प्रोजेक्ट" : (L ?? "ru") == "ar" ? "المشروع النشط" : (L ?? "ru") == "pt" ? "Projeto ativo" : (L ?? "ru") == "de" ? "Aktives Projekt" : (L ?? "ru") == "fr" ? "Projet actif" : "Активный проект"; font: mono; fontSize: 14; bold: true; maxLines: 1; align: center; color: foreground }
             }
           }
           MenuBtnFixed { b: {id: "fwd-pick", label: "=>", width: 48, dim: true, muted: true} }
@@ -823,8 +824,8 @@ keybar "terminal key bar" {
           MenuBtnFixed { b: {id: "esc-del", label: "esc", width: 52, go: "root"} }
         }
         Row { height: 40; gap: 0
-          MenuBtn { b: {id: "pd-archive", label: (L ?? "ru") == "en" ? "To archive" : (L ?? "ru") == "es" ? "Al archivo" : (L ?? "ru") == "zh" ? "归档" : (L ?? "ru") == "hi" ? "आर्काइव में" : (L ?? "ru") == "ar" ? "إلى الأرشيف" : (L ?? "ru") == "pt" ? "Para arquivo" : (L ?? "ru") == "de" ? "Ins Archiv" : (L ?? "ru") == "fr" ? "Archiver" : "в архив", runCmd: "project-backup archive", leaf: true} }
-          MenuBtn { b: {id: "pd-delete", label: (L ?? "ru") == "en" ? "Delete forever" : (L ?? "ru") == "es" ? "Borrar del todo" : (L ?? "ru") == "zh" ? "彻底删除" : (L ?? "ru") == "hi" ? "पूरी तरह हटाएं" : (L ?? "ru") == "ar" ? "حذف نهائي" : (L ?? "ru") == "pt" ? "Excluir de vez" : (L ?? "ru") == "de" ? "Endgültig löschen" : (L ?? "ru") == "fr" ? "Supprimer tout" : "удалить совсем", runCmd: "project-backup delete", leaf: true} }
+          MenuBtn { b: {id: "pd-archive", label: (L ?? "ru") == "en" ? "To archive" : (L ?? "ru") == "es" ? "Al archivo" : (L ?? "ru") == "zh" ? "归档" : (L ?? "ru") == "hi" ? "आर्काइव में" : (L ?? "ru") == "ar" ? "إلى الأرشيف" : (L ?? "ru") == "pt" ? "Para arquivo" : (L ?? "ru") == "de" ? "Ins Archiv" : (L ?? "ru") == "fr" ? "Archiver" : "в архив", runCmd: "/root/bin/project-backup archive", leaf: true} }
+          MenuBtn { b: {id: "pd-delete", label: (L ?? "ru") == "en" ? "Delete forever" : (L ?? "ru") == "es" ? "Borrar del todo" : (L ?? "ru") == "zh" ? "彻底删除" : (L ?? "ru") == "hi" ? "पूरी तरह हटाएं" : (L ?? "ru") == "ar" ? "حذف نهائي" : (L ?? "ru") == "pt" ? "Excluir de vez" : (L ?? "ru") == "de" ? "Endgültig löschen" : (L ?? "ru") == "fr" ? "Supprimer tout" : "удалить совсем", runCmd: "/root/bin/project-backup delete", leaf: true} }
           MenuBtn { b: {id: "pd-cancel", label: (L ?? "ru") == "en" ? "Undo" : (L ?? "ru") == "es" ? "Deshacer" : (L ?? "ru") == "zh" ? "撤销" : (L ?? "ru") == "hi" ? "पूर्ववत" : (L ?? "ru") == "ar" ? "تراجع" : (L ?? "ru") == "pt" ? "Desfazer" : (L ?? "ru") == "de" ? "Rückgängig" : (L ?? "ru") == "fr" ? "Annuler" : "отмена", go: "proj"} }
         }
         Row { height: 40; gap: 0
